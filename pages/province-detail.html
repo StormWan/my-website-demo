@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长空间 - 旅程详情</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/province-detail.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏将通过JavaScript动态加载到这里 -->
+    <div id="nav-container"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="province-detail-main">
+        <div class="container">
+            <!-- 返回按钮和省份标题 -->
+            <div class="province-header">
+                <button class="btn back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i> 返回
+                </button>
+                <h1 class="province-title" id="provinceTitle">省份名称</h1>
+            </div>
+            
+            <!-- 旅程信息卡片 -->
+            <div class="trip-info-card">
+                <div class="trip-info-header">
+                    <h2 class="trip-name" id="tripName">旅程名称</h2>
+                    <div class="trip-actions">
+                        <button class="btn secondary-btn edit-trip-btn" id="editTripBtn">
+                            <i class="fas fa-edit"></i> 编辑
+                        </button>
+                        <button class="btn danger-btn delete-trip-btn" id="deleteTripBtn">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="trip-info-content">
+                    <div class="trip-info-item">
+                        <div class="info-label">旅行时间</div>
+                        <div class="info-value" id="tripDateRange">2023-01-01 至 2023-01-07</div>
+                    </div>
+                    <div class="trip-info-item">
+                        <div class="info-label">同行人</div>
+                        <div class="info-value" id="tripCompanions">张三, 李四</div>
+                    </div>
+                    <div class="trip-info-item">
+                        <div class="info-label">喜欢程度</div>
+                        <div class="info-value" id="tripRating">
+                            <div class="rating-stars-display">
+                                <i class="fas fa-star text-yellow"></i>
+                                <i class="fas fa-star text-yellow"></i>
+                                <i class="fas fa-star text-yellow"></i>
+                                <i class="fas fa-star text-yellow"></i>
+                                <i class="fas fa-star text-yellow"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="trip-info-item full-width">
+                        <div class="info-label">旅行感想</div>
+                        <div class="info-value thoughts-value" id="tripThoughts">这是一次难忘的旅行，风景优美，人文历史丰富，留下了美好的回忆...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 照片瀑布流 -->
+            <div class="photos-section">
+                <div class="photos-header">
+                    <h2>旅行照片</h2>
+                    <button class="btn primary-btn add-photo-btn" id="addPhotoBtn">
+                        <i class="fas fa-plus"></i> 添加照片
+                    </button>
+                    <input type="file" id="photoFileInput" accept="image/*" multiple style="display: none;">
+                </div>
+                
+                <div class="photo-gallery" id="photoGallery">
+                    <!-- 照片将动态生成 -->
+                </div>
+                
+                <!-- 空状态提示 -->
+                <div class="empty-state" id="emptyPhotosState">
+                    <div class="empty-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="empty-text">
+                        <h3>暂无照片</h3>
+                        <p>点击"添加照片"按钮上传旅行照片</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 编辑旅程模态框 -->
+    <div class="modal" id="editTripModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>编辑旅程</h3>
+                <button class="close-modal" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editTripForm">
+                    <div class="form-group">
+                        <label for="editTripName">旅程名称</label>
+                        <input type="text" id="editTripName" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="editStartDate">开始日期</label>
+                            <input type="date" id="editStartDate" class="form-control" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="editEndDate">结束日期</label>
+                            <input type="date" id="editEndDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCompanions">同行人</label>
+                        <input type="text" id="editCompanions" class="form-control" placeholder="用逗号分隔，例如：张三,李四">
+                    </div>
+                    <div class="form-group">
+                        <label for="editThoughts">旅行感想</label>
+                        <textarea id="editThoughts" class="form-control" rows="3" placeholder="分享你的旅行体验..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="editRating">喜欢程度</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="editRating5" name="editRating" value="5">
+                            <label for="editRating5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="editRating4" name="editRating" value="4">
+                            <label for="editRating4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="editRating3" name="editRating" value="3">
+                            <label for="editRating3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="editRating2" name="editRating" value="2">
+                            <label for="editRating2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="editRating1" name="editRating" value="1">
+                            <label for="editRating1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn secondary-btn" id="cancelEditTrip">取消</button>
+                <button type="submit" class="btn primary-btn" id="submitEditTrip">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 确认删除模态框 -->
+    <div class="modal" id="deleteConfirmModal">
+        <div class="modal-content small">
+            <div class="modal-body">
+                <div class="delete-icon">
+                    <i class="fas fa-exclamation-triangle text-warning"></i>
+                </div>
+                <h3>确认删除</h3>
+                <p>确定要删除这条旅程记录吗？此操作不可恢复，相关照片也将一并删除。</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn secondary-btn" id="cancelDelete">取消</button>
+                <button type="button" class="btn danger-btn" id="confirmDelete">删除</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 照片查看模态框 -->
+    <div class="modal" id="photoViewModal">
+        <div class="modal-content fullscreen">
+            <button class="close-modal close-photo-modal" id="closePhotoModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="photo-view-container">
+                <img id="currentPhoto" src="" alt="照片预览">
+                <div class="photo-description" id="currentPhotoDescription"></div>
+            </div>
+            <div class="photo-navigation">
+                <button class="nav-btn prev-btn" id="prevPhoto">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn next-btn" id="nextPhoto">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 页脚将通过JavaScript动态加载到这里 -->
+    <div id="footer-container"></div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/utils.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/province-detail.js"></script>
+    <!-- 引入组件加载脚本 -->
+    <script src="../js/component-loader.js"></script>
+    <!-- 引入导航交互脚本 -->
+    <script src="../js/nav.js"></script>
+</body>
+</html>

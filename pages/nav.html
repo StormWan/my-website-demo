@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长空间 - 导航</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏将通过JavaScript动态加载到这里 -->
+    <div id="nav-container"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="nav-main">
+        <div class="container">
+            <header class="nav-header">
+                <h1>探索我的成长空间</h1>
+                <p>选择一个模块，开始记录和分享你的成长故事</p>
+            </header>
+            
+            <!-- 功能模块卡片区域 -->
+            <div class="modules-grid">
+                <a href="my.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>我的</h3>
+                        <p>个人信息展示与管理</p>
+                    </div>
+                </a>
+                
+                <a href="journey.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>旅程</h3>
+                        <p>记录旅行足迹和见闻</p>
+                    </div>
+                </a>
+                
+                <a href="gallery.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>相册</h3>
+                        <p>照片收集与展示</p>
+                    </div>
+                </a>
+                
+                <a href="books.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>读书</h3>
+                        <p>阅读记录与心得分享</p>
+                    </div>
+                </a>
+                
+                <a href="hobbies.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>兴趣爱好</h3>
+                        <p>个人爱好与技能展示</p>
+                    </div>
+                </a>
+                
+                <a href="pets.html" class="module-card">
+                    <div class="module-icon">
+                        <i class="fas fa-paw"></i>
+                    </div>
+                    <div class="module-content">
+                        <h3>宠物</h3>
+                        <p>宠物成长记录与日常</p>
+                    </div>
+                </a>
+            </div>
+            
+            <!-- 数据统计卡片 -->
+            <div class="stats-section">
+                <h2>我的成长数据</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-pin"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="tripsCount">0</div>
+                            <div class="stat-label">旅行足迹</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="photosCount">0</div>
+                            <div class="stat-label">照片数量</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="booksCount">0</div>
+                            <div class="stat-label">读书本数</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚将通过JavaScript动态加载到这里 -->
+    <div id="footer-container"></div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/utils.js"></script>
+    <!-- 引入组件加载脚本 -->
+    <script src="../js/component-loader.js"></script>
+    <!-- 引入导航交互脚本 -->
+    <script src="../js/nav.js"></script>
+</body>
+</html>

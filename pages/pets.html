@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长空间 - 宠物</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/pets.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入ECharts库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏将通过JavaScript动态加载到这里 -->
+    <div id="nav-container"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="pets-main">
+        <div class="container">
+            <header class="pets-header">
+                <h1>我的宠物</h1>
+                <p>记录宠物的成长历程和精彩瞬间</p>
+                <button class="btn primary-btn add-pet-btn" id="addPetBtn">
+                    <i class="fas fa-plus"></i> 添加宠物
+                </button>
+            </header>
+            
+            <!-- 宠物选择器 -->
+            <div class="pets-selector" id="petsSelector">
+                <!-- 动态生成宠物选项 -->
+            </div>
+            
+            <!-- 当前宠物信息 -->
+            <div class="current-pet-info" id="currentPetInfo">
+                <div class="pet-avatar">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='30' fill='%23e0e0e0'/%3E%3Ccircle cx='40' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='60' cy='35' r='5' fill='%23333'/%3E%3Cpath d='M35 55 Q50 70 65 55' fill='none' stroke='%23333' stroke-width='3'/%3E%3C/svg%3E" alt="宠物头像" class="avatar-img">
+                </div>
+                <div class="pet-basic-info">
+                    <h2 class="pet-name" id="petName">宠物名称</h2>
+                    <div class="pet-meta-info">
+                        <span class="pet-breed" id="petBreed">品种: -</span>
+                        <span class="pet-age" id="petAge">年龄: -</span>
+                        <span class="pet-gender" id="petGender">性别: -</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tab切换菜单 -->
+            <div class="pets-tabs">
+                <div class="tabs-container">
+                    <button class="tab-btn active" data-tab="profile">
+                        <i class="fas fa-id-card"></i> 档案
+                    </button>
+                    <button class="tab-btn" data-tab="growth">
+                        <i class="fas fa-chart-line"></i> 成长记录
+                    </button>
+                    <button class="tab-btn" data-tab="photos">
+                        <i class="fas fa-images"></i> 照片合集
+                    </button>
+                    <button class="tab-btn" data-tab="diary">
+                        <i class="fas fa-calendar-alt"></i> 日常点滴
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tab内容区域 -->
+            <div class="tabs-content">
+                <!-- 档案Tab -->
+                <div class="tab-panel active" id="profile-panel">
+                    <div class="pet-profile-content">
+                        <!-- 基础信息卡片 -->
+                        <div class="profile-info-card">
+                            <h3>基础信息</h3>
+                            <div class="profile-info-grid">
+                                <div class="info-item">
+                                    <label>宠物名称:</label>
+                                    <span id="profileName">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>品种:</label>
+                                    <span id="profileBreed">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>出生日期:</label>
+                                    <span id="profileBirthDate">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>性别:</label>
+                                    <span id="profileGender">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>体重:</label>
+                                    <span id="profileWeight">- kg</span>
+                                </div>
+                                <div class="info-item">
+                                    <label>身长:</label>
+                                    <span id="profileLength">- cm</span>
+                                </div>
+                            </div>
+                            <div class="info-item full-width">
+                                <label>个性描述:</label>
+                                <span id="profileDescription">-</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 体重走势图 -->
+                        <div class="weight-chart-card">
+                            <h3>体重走势</h3>
+                            <div id="weightChart" class="weight-chart"></div>
+                        </div>
+                        
+                        <!-- 性格标签 -->
+                        <div class="personality-card">
+                            <h3>性格标签</h3>
+                            <div class="personality-tags" id="personalityTags">
+                                <!-- 动态生成标签 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 成长记录Tab -->
+                <div class="tab-panel" id="growth-panel">
+                    <div class="growth-content">
+                        <div class="growth-header">
+                            <h3>成长里程碑</h3>
+                            <button class="btn secondary-btn add-growth-btn" id="addGrowthBtn">
+                                <i class="fas fa-plus"></i> 添加记录
+                            </button>
+                        </div>
+                        
+                        <!-- 成长记录时间轴 -->
+                        <div class="growth-timeline" id="growthTimeline">
+                            <!-- 动态生成时间轴 -->
+                        </div>
+                        
+                        <!-- 空状态提示 -->
+                        <div class="empty-state" id="emptyGrowthState">
+                            <div class="empty-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="empty-text">
+                                <h3>暂无成长记录</h3>
+                                <p>点击"添加记录"按钮记录宠物的成长历程</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 照片合集Tab -->
+                <div class="tab-panel" id="photos-panel">
+                    <div class="photos-content">
+                        <div class="photos-header">
+                            <h3>宠物照片</h3>
+                            <div class="photos-actions">
+                                <div class="photos-filter">
+                                    <label for="photosYearFilter">筛选年份:</label>
+                                    <select id="photosYearFilter">
+                                        <option value="all">全部年份</option>
+                                        <!-- 动态生成年份选项 -->
+                                    </select>
+                                </div>
+                                <button class="btn secondary-btn add-photos-btn" id="addPhotosBtn">
+                                    <i class="fas fa-plus"></i> 添加照片
+                                </button>
+                                <input type="file" id="photosFileInput" accept="image/*" multiple style="display: none;">
+                            </div>
+                        </div>
+                        
+                        <!-- 照片瀑布流 -->
+                        <div class="photos-gallery" id="photosGallery">
+                            <!-- 动态生成照片 -->
+                        </div>
+                        
+                        <!-- 空状态提示 -->
+                        <div class="empty-state" id="emptyPhotosState">
+                            <div class="empty-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div class="empty-text">
+                                <h3>暂无照片</h3>
+                                <p>点击"添加照片"按钮上传宠物照片</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 日常点滴Tab -->
+                <div class="tab-panel" id="diary-panel">
+                    <div class="diary-content">
+                        <div class="diary-header">
+                            <h3>日常记录</h3>
+                            <div class="diary-actions">
+                                <div class="diary-filter">
+                                    <label for="diaryMonthFilter">选择月份:</label>
+                                    <select id="diaryMonthFilter">
+                                        <!-- 动态生成月份选项 -->
+                                    </select>
+                                </div>
+                                <button class="btn secondary-btn add-diary-btn" id="addDiaryBtn">
+                                    <i class="fas fa-plus"></i> 添加记录
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 月历视图 -->
+                        <div class="calendar-view" id="calendarView">
+                            <!-- 动态生成月历 -->
+                        </div>
+                        
+                        <!-- 日记列表 -->
+                        <div class="diary-list" id="diaryList">
+                            <!-- 动态生成日记 -->
+                        </div>
+                        
+                        <!-- 空状态提示 -->
+                        <div class="empty-state" id="emptyDiaryState">
+                            <div class="empty-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <div class="empty-text">
+                                <h3>暂无日常记录</h3>
+                                <p>点击"添加记录"按钮记录宠物的日常生活</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚将通过JavaScript动态加载到这里 -->
+    <div id="footer-container"></div>
+    
+    <!-- 添加/编辑宠物模态框 -->
+    <div class="modal" id="petModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加宠物</h3>
+                <button class="close-modal" id="closePetModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="petForm">
+                    <div class="form-group">
+                        <label for="formPetName">宠物名称</label>
+                        <input type="text" id="formPetName" class="form-control" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formPetBreed">品种</label>
+                            <input type="text" id="formPetBreed" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="formPetGender">性别</label>
+                            <select id="formPetGender" class="form-control">
+                                <option value="male">公</option>
+                                <option value="female">母</option>
+                                <option value="unknown">未知</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="formPetBirthDate">出生日期</label>
+                        <input type="date" id="formPetBirthDate" class="form-control">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="formPetWeight">当前体重 (kg)</label>
+                            <input type="number" id="formPetWeight" class="form-control" step="0.1" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="formPetLength">当前身长 (cm)</label>
+                            <input type="number" id="formPetLength" class="form-control" step="0.1" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="formPetDescription">个性描述</label>
+                        <textarea id="formPetDescription" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="formPetAvatar">头像</label>
+                        <div class="avatar-upload">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='30' fill='%23e0e0e0'/%3E%3Ccircle cx='40' cy='35' r='5' fill='%23333'/%3E%3Ccircle cx='60' cy='35' r='5' fill='%23333'/%3E%3Cpath d='M35 55 Q50 70 65 55' fill='none' stroke='%23333' stroke-width='3'/%3E%3C/svg%3E" alt="宠物头像" class="avatar-preview" id="avatarPreview">
+                            <input type="file" id="formPetAvatar" accept="image/*" style="display: none;">
+                            <button type="button" class="upload-btn" onclick="document.getElementById('formPetAvatar').click();">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn secondary-btn" id="cancelPetBtn">取消</button>
+                <button type="submit" form="petForm" class="btn primary-btn" id="savePetBtn">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/pets.js"></script>
+</body>
+</html>

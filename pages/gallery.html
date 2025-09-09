@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相册 - 个人成长空间</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/gallery.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏容器 -->
+    <div id="nav-container"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <section class="gallery-section">
+                <div class="section-title">
+                    <h2>我的相册</h2>
+                </div>
+                
+                <!-- 相册过滤和操作栏 -->
+                <div class="gallery-header">
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">全部</button>
+                        <button class="filter-btn" data-filter="travel">旅行</button>
+                        <button class="filter-btn" data-filter="food">美食</button>
+                        <button class="filter-btn" data-filter="nature">自然</button>
+                        <button class="filter-btn" data-filter="people">人物</button>
+                    </div>
+                    <div class="gallery-actions">
+                        <button id="uploadPhotoBtn" class="btn btn-primary">
+                            <i class="fas fa-plus mr-2"></i>上传照片
+                        </button>
+                        <input type="file" id="photoUpload" accept="image/*" multiple style="display: none;">
+                    </div>
+                </div>
+                
+                <!-- 照片瀑布流容器 -->
+                <div class="gallery-masonry" id="galleryContainer">
+                    <!-- 照片将通过JavaScript动态加载到这里 -->
+                </div>
+                
+                <!-- 加载更多提示 -->
+                <div class="load-more" id="loadMore">
+                    <button class="btn btn-default" id="loadMoreBtn">
+                        <i class="fas fa-spinner mr-2"></i>加载更多
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 照片查看器模态框 -->
+    <div class="photo-viewer-modal" id="photoViewerModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeViewer">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="photo-nav" id="prevPhoto">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            
+            <div class="photo-container">
+                <img id="modalPhoto" src="" alt="照片查看">
+            </div>
+            
+            <div class="photo-nav" id="nextPhoto">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            
+            <div class="photo-info">
+                <div class="photo-title" id="modalPhotoTitle"></div>
+                <div class="photo-actions">
+                    <button class="action-btn like-btn" id="modalLikeBtn">
+                        <i class="far fa-heart mr-1"></i>
+                        <span id="modalLikeCount">0</span>
+                    </button>
+                    <button class="action-btn" id="modalDeleteBtn">
+                        <i class="far fa-trash-alt mr-1"></i>删除
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/gallery.js"></script>
+</body>
+</html>

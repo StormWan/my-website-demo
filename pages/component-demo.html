@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长空间 - 组件复用示例</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏将通过JavaScript动态加载到这里 -->
+    <div id="nav-container"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="container">
+        <h1>组件复用示例</h1>
+        <p>这个页面展示了如何使用JavaScript动态加载导航栏和页脚组件，实现代码复用。</p>
+        <div class="demo-instructions">
+            <h2>实现原理</h2>
+            <ol>
+                <li>创建独立的组件HTML文件（nav-component.html, footer-component.html）</li>
+                <li>使用JavaScript的fetch API加载这些组件</li>
+                <li>将加载的HTML内容插入到页面的指定容器中</li>
+                <li>在组件加载完成后初始化相关的交互逻辑</li>
+            </ol>
+        </div>
+    </main>
+    
+    <!-- 页脚将通过JavaScript动态加载到这里 -->
+    <div id="footer-container"></div>
+    
+    <!-- 引入组件加载脚本 -->
+    <script src="../js/component-loader.js"></script>
+    <!-- 引入导航交互脚本 -->
+    <script src="../js/nav.js"></script>
+</body>
+</html>

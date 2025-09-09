@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长空间 - 旅程</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/journey.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入ECharts库 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <!-- 导航栏将通过JavaScript动态加载到这里 -->
+    <div id="nav-container"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="journey-main">
+        <div class="container">
+            <header class="journey-header">
+                <h1>我的旅行足迹</h1>
+                <p>探索我走过的每一个角落</p>
+                <button class="btn primary-btn add-trip-btn" id="addTripBtn">
+                    <i class="fas fa-plus"></i> 记录新旅程
+                </button>
+            </header>
+            
+            <!-- 地图容器 -->
+            <div class="map-container">
+                <div id="china-map" class="china-map"></div>
+            </div>
+            
+            <!-- 已访问省份列表 -->
+            <div class="visited-provinces">
+                <h2>已访问的省份</h2>
+                <div class="provinces-list" id="provincesList">
+                    <!-- 动态生成省份标签 -->
+                </div>
+            </div>
+            
+            <!-- 行程统计 -->
+            <div class="trip-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-map-pin"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="visitedCount">0</div>
+                        <div class="stat-label">已访问省份</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="totalTrips">0</div>
+                        <div class="stat-label">总旅程数</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="totalPhotos">0</div>
+                        <div class="stat-label">旅行照片</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- 页脚将通过JavaScript动态加载到这里 -->
+    <div id="footer-container"></div>
+    
+    <!-- 添加旅程模态框 -->
+    <div class="modal" id="addTripModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>记录新旅程</h3>
+                <button class="close-modal" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addTripForm">
+                    <div class="form-group">
+                        <label for="provinceSelect">选择省份</label>
+                        <select id="provinceSelect" class="form-control" required>
+                            <option value="">请选择省份</option>
+                            <!-- 动态生成省份选项 -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="tripName">旅程名称</label>
+                        <input type="text" id="tripName" class="form-control" placeholder="例如：北京三日游" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="startDate">开始日期</label>
+                            <input type="date" id="startDate" class="form-control" required>
+                        </div>
+                        <div class="form-group half">
+                            <label for="endDate">结束日期</label>
+                            <input type="date" id="endDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="companions">同行人</label>
+                        <input type="text" id="companions" class="form-control" placeholder="用逗号分隔，例如：张三,李四">
+                    </div>
+                    <div class="form-group">
+                        <label for="thoughts">旅行感想</label>
+                        <textarea id="thoughts" class="form-control" rows="3" placeholder="分享你的旅行体验..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">喜欢程度</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="rating5" name="rating" value="5" checked>
+                            <label for="rating5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating4" name="rating" value="4">
+                            <label for="rating4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating3" name="rating" value="3">
+                            <label for="rating3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating2" name="rating" value="2">
+                            <label for="rating2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="rating1" name="rating" value="1">
+                            <label for="rating1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn secondary-btn" id="cancelAddTrip">取消</button>
+                <button type="submit" class="btn primary-btn" id="submitAddTrip">保存</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/utils.js"></script>
+    <script src="../js/storage.js"></script>
+    <script src="../js/init-trip-data.js"></script>
+    <script src="../js/fix-map.js"></script>
+    <script src="../js/map-test.js"></script>
+    <!-- 引入地图直接修复脚本 -->
+    <script src="../js/map-direct-fix.js"></script>
+    <!-- 引入组件加载脚本 -->
+    <script src="../js/component-loader.js"></script>
+    <!-- 引入导航交互脚本 -->
+    <script src="../js/nav.js"></script>
+    <!-- 引入旅程页面脚本（在组件加载之后） -->
+    <script src="../js/journey.js"></script>
+</body>
+</html>

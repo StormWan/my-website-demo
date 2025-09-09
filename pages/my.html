@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 - 个人成长空间</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/my.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏容器 -->
+    <div id="nav-container"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <section class="user-profile-section">
+                <div class="section-title">
+                    <h2>个人信息</h2>
+                </div>
+                
+                <div class="profile-container">
+                    <!-- 头像部分 -->
+                    <div class="profile-header">
+                        <div class="avatar-container">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjUiIHN0cm9rZT0iIzQ5NDk0OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iNTAiIGN5PSI0MCIgcj0iMzAiIGZpbGw9IiM0QTkwRTIiLz48cGF0aCBkPSJNNzAgNzBoLTQwQzI1LjQzMSA3MCAyMCA3NS40MzEgMjAgODAgYzAgNC41NjkgNS40MzEgMTAgMTAgMTBoNDBjNC41NjkgMCAxMC01LjQzMSAxMC0xMGMwLTQuNTY5LTUuNDMxLTEwLTEwLTEweiIgZmlsbD0iIzQ5NDk0OSIvPjwvc3ZnPg==" alt="用户头像" class="avatar">
+                            <div class="avatar-upload-overlay">
+                                <i class="fas fa-camera"></i>
+                                <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 个人信息表单 -->
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label for="nickname">昵称</label>
+                            <input type="text" id="nickname" placeholder="请输入昵称">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="birthday">出生年月</label>
+                            <input type="date" id="birthday">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city">所在城市</label>
+                            <input type="text" id="city" placeholder="请输入所在城市">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bio">个性签名</label>
+                            <textarea id="bio" rows="3" placeholder="请输入个性签名"></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button id="editBtn" class="btn btn-primary">编辑信息</button>
+                            <button id="saveBtn" class="btn btn-success" disabled>保存</button>
+                            <button id="cancelBtn" class="btn btn-default" disabled>取消</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 数据统计卡片 -->
+            <section class="stats-section">
+                <div class="section-title">
+                    <h2>我的统计</h2>
+                </div>
+                
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-map-marked-alt text-primary"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="tripsCount">0</div>
+                            <div class="stat-label">旅行省份</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-images text-secondary"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="photosCount">0</div>
+                            <div class="stat-label">照片数量</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book text-info"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number" id="booksCount">0</div>
+                            <div class="stat-label">读书数量</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/my.js"></script>
+</body>
+</html>

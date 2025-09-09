@@ -1,0 +1,19 @@
+<!-- 页脚组件 -->
+<footer class="main-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>© 2023 个人成长空间 - 记录生活点滴，见证成长历程</p>
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link" id="exportData">
+                    <i class="fas fa-download"></i> 导出数据
+                </a>
+                <a href="#" class="footer-link" id="importData" onclick="document.getElementById('fileInput').click(); return false;">
+                    <i class="fas fa-upload"></i> 导入数据
+                </a>
+                <input type="file" id="fileInput" accept=".json" style="display: none;">
+            </div>
+        </div>
+    </div>
+</footer>

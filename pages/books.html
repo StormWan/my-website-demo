@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书 - 个人成长空间</title>
+    <!-- 引入CSS文件 -->
+      <link rel="stylesheet" href="../css/reset.css">
+      <link rel="stylesheet" href="../css/main.css">
+      <link rel="stylesheet" href="../css/nav.css">
+      <link rel="stylesheet" href="../css/footer.css">
+      <link rel="stylesheet" href="../css/books.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏容器 -->
+    <div id="nav-container"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <section class="books-section">
+                <div class="section-title">
+                    <h2>我的书架</h2>
+                </div>
+                
+                <!-- 工具栏 -->
+                <div class="toolbar">
+                    <div class="view-toggle">
+                        <button id="listViewBtn" class="view-btn active">
+                            <i class="fas fa-list"></i>
+                        </button>
+                        <button id="cardViewBtn" class="view-btn">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="搜索书籍...">
+                            <button id="searchBtn" class="search-btn">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                        
+                        <select id="sortSelect" class="sort-select">
+                            <option value="date-desc">最近阅读</option>
+                            <option value="date-asc">最早阅读</option>
+                            <option value="rating-desc">评分最高</option>
+                            <option value="rating-asc">评分最低</option>
+                        </select>
+                    </div>
+                    
+                    <div class="actions">
+                        <button id="addBookBtn" class="btn btn-primary">
+                            <i class="fas fa-plus mr-2"></i>添加书籍
+                        </button>
+                        <button id="exportBooksBtn" class="btn btn-default">
+                            <i class="fas fa-download mr-2"></i>导出
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 书籍列表视图容器 -->
+                <div id="listViewContainer" class="books-container active">
+                    <!-- 书籍列表将通过JavaScript动态加载 -->
+                </div>
+                
+                <!-- 书籍卡片视图容器 -->
+                <div id="cardViewContainer" class="books-container">
+                    <!-- 书籍卡片将通过JavaScript动态加载 -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 添加/编辑书籍模态框 -->
+    <div class="modal" id="bookModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加书籍</h3>
+                <button id="closeModalBtn" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="bookForm">
+                    <div class="form-row">
+                        <div class="form-group col-md-4">
+                            <label for="bookCover">封面</label>
+                            <div class="cover-upload">
+                                <img id="coverPreview" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjgwIj48cmVjdCB3aWR0aD0iMjAwIiBoZWlnaHQ9IjI4MCIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjUiIHN0cm9rZT0iIzQ5NDk0OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzQ5NDk0OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Qm9va0NC90ZXh0Pjwvc3ZnPg==" alt="书籍封面">
+                                <input type="file" id="bookCover" accept="image/*" style="display: none;">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group col-md-8">
+                            <div class="form-group">
+                                <label for="bookTitle">书名 *</label>
+                                <input type="text" id="bookTitle" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bookAuthor">作者</label>
+                                <input type="text" id="bookAuthor">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bookRating">评分</label>
+                                <div class="rating-input">
+                                    <input type="range" id="bookRating" min="1" max="5" step="0.5" value="3">
+                                    <span id="ratingValue">3</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="bookReadDate">阅读日期</label>
+                                <input type="date" id="bookReadDate" value="">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookNotes">读书笔记</label>
+                        <textarea id="bookNotes" rows="6"></textarea>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="cancelModalBtn" class="btn btn-default">取消</button>
+                <button id="saveBookBtn" class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 确认删除模态框 -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-dialog confirm-dialog">
+            <div class="modal-content">
+                <h3>确认删除</h3>
+                <p>确定要删除这本书吗？此操作不可恢复。</p>
+                <div class="modal-actions">
+                    <button id="cancelDeleteBtn" class="btn btn-default">取消</button>
+                    <button id="confirmDeleteBtn" class="btn btn-danger">删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/books.js"></script>
+</body>
+</html>
