@@ -9,10 +9,13 @@
     <link rel="stylesheet" href="../css/main.css">
     <link rel="stylesheet" href="../css/pets.css">
     <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/pet-data-generator.css">
     <!-- 引入Font Awesome图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- 引入ECharts库 -->
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <!-- 引入宠物数据生成器 -->
+    <script src="../js/pet-data-generator.js"></script>
 </head>
 <body>
     <!-- 导航栏将通过JavaScript动态加载到这里 -->
@@ -24,9 +27,14 @@
             <header class="pets-header">
                 <h1>我的宠物</h1>
                 <p>记录宠物的成长历程和精彩瞬间</p>
-                <button class="btn primary-btn add-pet-btn" id="addPetBtn">
-                    <i class="fas fa-plus"></i> 添加宠物
-                </button>
+                <div class="header-buttons">
+                    <button class="btn primary-btn add-pet-btn" id="addPetBtn">
+                        <i class="fas fa-plus"></i> 添加宠物
+                    </button>
+                    <button class="btn secondary-btn fill-data-btn" id="fillDataBtn">
+                        <i class="fas fa-database"></i> 填充示例数据
+                    </button>
+                </div>
             </header>
             
             <!-- 宠物选择器 -->
@@ -306,5 +314,49 @@
     <script src="../js/storage.js"></script>
     <script src="../js/component-loader.js"></script>
     <script src="../js/pets.js"></script>
+    <script>
+        // 页面加载完成后，添加填充数据按钮的点击事件
+        document.addEventListener('DOMContentLoaded', () => {
+            const fillDataBtn = document.querySelector('#fillDataBtn');
+            if (fillDataBtn) {
+                fillDataBtn.addEventListener('click', function() {
+                    // 询问用户是否确认填充示例数据
+                    if (confirm('确定要填充3只猫的示例数据吗？这将覆盖您当前的宠物数据。')) {
+                        // 显示加载状态
+                        this.disabled = true;
+                        this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 正在填充...';
+                        
+                        // 使用宠物数据生成器填充数据
+                        setTimeout(() => {
+                            try {
+                                // 调用全局方法填充数据
+                                if (typeof window.fillCatData === 'function') {
+                                    const success = window.fillCatData();
+                                    
+                                    if (success) {
+                                        alert('成功填充3只猫的示例数据！');
+                                        // 重新加载页面以显示新数据
+                                        window.location.reload();
+                                    } else {
+                                        alert('填充数据失败，请刷新页面重试。');
+                                    }
+                                } else {
+                                    // 如果全局方法不存在，重定向到填充数据页面
+                                    window.location.href = 'fill-cat-data.html';
+                                }
+                            } catch (error) {
+                                console.error('填充数据时出错:', error);
+                                alert('填充数据时发生错误：' + error.message);
+                            } finally {
+                                // 恢复按钮状态
+                                this.disabled = false;
+                                this.innerHTML = '<i class="fas fa-database"></i> 填充示例数据';
+                            }
+                        }, 500);
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 </html>

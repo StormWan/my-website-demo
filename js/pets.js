@@ -104,81 +104,202 @@ class PetManager {
         return [
             {
                 id: '1',
-                name: '小白',
+                name: '花花',
                 type: '猫',
-                breed: '英短银渐层',
-                gender: '公',
-                birthday: '2020-05-15',
-                color: '白色带灰色渐变',
-                weight: 4.5,
-                personality: ['粘人', '活泼', '聪明'],
+                breed: '英短蓝白',
+                gender: '母',
+                birthday: '2021-03-10',
+                color: '白色和蓝色',
+                weight: 3.8,
+                personality: ['粘人', '活泼', '撒娇'],
                 avatar: 'https://picsum.photos/id/40/200/200',
                 growthRecords: [
                     {
-                        date: '2023-01-10',
-                        title: '第一次打疫苗',
-                        content: '小白今天很勇敢，打疫苗的时候没有怎么叫',
-                        weight: 4.2
+                        date: '2023-01-15',
+                        title: '体内驱虫',
+                        content: '使用了拜宠清进行体内驱虫，花花很配合',
+                        weight: 3.6
                     },
                     {
-                        date: '2023-03-15',
+                        date: '2023-02-20',
+                        title: '体外驱虫',
+                        content: '使用福来恩进行体外驱虫，预防跳蚤和虱子',
+                        weight: 3.7
+                    },
+                    {
+                        date: '2023-03-10',
                         title: '生日庆祝',
-                        content: '小白3岁生日，买了新的猫爬架作为礼物',
-                        weight: 4.4
+                        content: '花花2岁生日，买了新的猫抓板和罐头',
+                        weight: 3.8
+                    },
+                    {
+                        date: '2023-04-25',
+                        title: '体内外同驱',
+                        content: '使用超可信进行体内外同驱，一次解决多种寄生虫',
+                        weight: 3.8
                     }
                 ],
                 photos: [
-                    { id: '1-1', url: 'https://picsum.photos/id/20/300/300', date: '2023-01-01' },
-                    { id: '1-2', url: 'https://picsum.photos/id/21/300/300', date: '2023-02-01' },
-                    { id: '1-3', url: 'https://picsum.photos/id/22/300/300', date: '2023-03-01' }
+                    { id: '1-1', url: 'https://picsum.photos/id/40/300/300', date: '2023-01-01' },
+                    { id: '1-2', url: 'https://picsum.photos/id/41/300/300', date: '2023-02-15' },
+                    { id: '1-3', url: 'https://picsum.photos/id/42/300/300', date: '2023-03-10' },
+                    { id: '1-4', url: 'https://picsum.photos/id/43/300/300', date: '2023-04-20' }
                 ],
                 diary: [
                     {
                         id: '1-1',
                         date: '2023-01-05',
                         title: '新玩具',
-                        content: '今天给小白买了新的逗猫棒，它玩得很开心，一直追着跑。',
+                        content: '今天给花花买了新的逗猫棒，它玩得很开心，一直追着跑。',
                         tags: ['玩具', '开心']
                     },
                     {
                         id: '1-2',
-                        date: '2023-01-15',
+                        date: '2023-02-10',
+                        title: '晒太阳',
+                        content: '天气很好，花花在阳台晒太阳，蜷缩成一个毛球，可爱极了。',
+                        tags: ['晒太阳', '可爱']
+                    },
+                    {
+                        id: '1-3',
+                        date: '2023-03-15',
                         title: '洗澡',
-                        content: '小白洗澡的时候很不开心，一直想跑，不过洗完澡后毛很蓬松。',
+                        content: '花花洗澡的时候很不开心，一直想跑，不过洗完澡后毛很蓬松。',
                         tags: ['洗澡', '不开心']
                     }
                 ]
             },
             {
                 id: '2',
-                name: '小黑',
-                type: '狗',
-                breed: '拉布拉多',
+                name: '灰灰',
+                type: '猫',
+                breed: '美短虎斑',
                 gender: '公',
-                birthday: '2019-10-20',
-                color: '黑色',
-                weight: 25,
-                personality: ['温顺', '忠诚', '贪吃'],
-                avatar: 'https://picsum.photos/id/659/200/200',
+                birthday: '2020-11-20',
+                color: '灰色虎斑',
+                weight: 4.5,
+                personality: ['独立', '聪明', '沉稳'],
+                avatar: 'https://picsum.photos/id/50/200/200',
                 growthRecords: [
                     {
-                        date: '2023-02-20',
-                        title: '学会了新技能',
-                        content: '小黑今天学会了握手，太聪明了！',
-                        weight: 24.8
+                        date: '2023-01-10',
+                        title: '第一次打疫苗',
+                        content: '灰灰今天很勇敢，打疫苗的时候没有怎么叫',
+                        weight: 4.3
+                    },
+                    {
+                        date: '2023-02-15',
+                        title: '体内驱虫',
+                        content: '使用了海乐妙进行体内驱虫，预防蛔虫和绦虫',
+                        weight: 4.4
+                    },
+                    {
+                        date: '2023-04-05',
+                        title: '体外驱虫',
+                        content: '使用大宠爱进行体外驱虫，效果不错',
+                        weight: 4.5
+                    },
+                    {
+                        date: '2023-05-20',
+                        title: '绝育手术',
+                        content: '灰灰完成了绝育手术，恢复得很好',
+                        weight: 4.5
                     }
                 ],
                 photos: [
-                    { id: '2-1', url: 'https://picsum.photos/id/1025/300/300', date: '2023-01-10' },
-                    { id: '2-2', url: 'https://picsum.photos/id/1024/300/300', date: '2023-02-10' }
+                    { id: '2-1', url: 'https://picsum.photos/id/50/300/300', date: '2023-01-10' },
+                    { id: '2-2', url: 'https://picsum.photos/id/51/300/300', date: '2023-02-15' },
+                    { id: '2-3', url: 'https://picsum.photos/id/52/300/300', date: '2023-04-01' },
+                    { id: '2-4', url: 'https://picsum.photos/id/53/300/300', date: '2023-05-30' }
                 ],
                 diary: [
                     {
                         id: '2-1',
-                        date: '2023-01-10',
-                        title: '公园散步',
-                        content: '今天带小黑去公园散步，它跑得很开心，还交了新朋友。',
-                        tags: ['散步', '公园']
+                        date: '2023-01-20',
+                        title: '抓老鼠',
+                        content: '灰灰今天抓到了一只小老鼠，太厉害了！',
+                        tags: ['抓老鼠', '厉害']
+                    },
+                    {
+                        id: '2-2',
+                        date: '2023-03-05',
+                        title: '上沙发',
+                        content: '灰灰学会了跳上沙发，现在经常在沙发上睡觉',
+                        tags: ['沙发', '睡觉']
+                    },
+                    {
+                        id: '2-3',
+                        date: '2023-04-15',
+                        title: '吃零食',
+                        content: '给灰灰买了新的猫条，它吃得很香，一直喵喵叫要更多。',
+                        tags: ['零食', '贪吃']
+                    }
+                ]
+            },
+            {
+                id: '3',
+                name: '橘橘',
+                type: '猫',
+                breed: '橘猫',
+                gender: '公',
+                birthday: '2021-06-15',
+                color: '橘色',
+                weight: 5.2,
+                personality: ['贪吃', '温顺', '友善'],
+                avatar: 'https://picsum.photos/id/60/200/200',
+                growthRecords: [
+                    {
+                        date: '2023-01-25',
+                        title: '第一次打疫苗',
+                        content: '橘橘有点害怕，打完疫苗后躲在沙发底下',
+                        weight: 4.8
+                    },
+                    {
+                        date: '2023-03-10',
+                        title: '体内驱虫',
+                        content: '使用了拜宠清进行体内驱虫，橘橘很乖',
+                        weight: 5.0
+                    },
+                    {
+                        date: '2023-04-20',
+                        title: '体外驱虫',
+                        content: '使用福来恩进行体外驱虫，预防寄生虫',
+                        weight: 5.1
+                    },
+                    {
+                        date: '2023-06-15',
+                        title: '生日庆祝',
+                        content: '橘橘2岁生日，买了超大的猫罐头，它吃得干干净净',
+                        weight: 5.2
+                    }
+                ],
+                photos: [
+                    { id: '3-1', url: 'https://picsum.photos/id/60/300/300', date: '2023-01-15' },
+                    { id: '3-2', url: 'https://picsum.photos/id/61/300/300', date: '2023-03-01' },
+                    { id: '3-3', url: 'https://picsum.photos/id/62/300/300', date: '2023-04-25' },
+                    { id: '3-4', url: 'https://picsum.photos/id/63/300/300', date: '2023-06-15' }
+                ],
+                diary: [
+                    {
+                        id: '3-1',
+                        date: '2023-02-05',
+                        title: '吃饭',
+                        content: '橘橘真是太能吃了，一碗猫粮很快就吃完了，还要加餐。',
+                        tags: ['吃饭', '贪吃']
+                    },
+                    {
+                        id: '3-2',
+                        date: '2023-03-20',
+                        title: '睡觉',
+                        content: '橘橘今天睡了一整天，真是个小懒猫。',
+                        tags: ['睡觉', '懒猫']
+                    },
+                    {
+                        id: '3-3',
+                        date: '2023-05-10',
+                        title: '游戏',
+                        content: '橘橘和花花一起玩玩具，两个小猫玩得很开心。',
+                        tags: ['游戏', '开心']
                     }
                 ]
             }
@@ -234,7 +355,7 @@ class PetManager {
         `;
         
         addPetItem.addEventListener('click', () => {
-            this.openAddPetModal();
+            window.location.href = 'pet-add.html';
         });
         
         this.$petSelector.appendChild(addPetItem);
@@ -333,111 +454,166 @@ class PetManager {
     }
 
     /**
-     * 渲染档案Tab
-     * @param {Object} pet 宠物数据对象
-     */
-    renderProfileTab(pet) {
-        const $profileTab = document.querySelector('#profile-tab');
-        if (!$profileTab) return;
-        
-        $profileTab.innerHTML = `
-            <div class="pet-profile-content">
-                <div class="profile-info-card">
-                    <h3><i class="fas fa-info-circle"></i> 基本信息</h3>
-                    <div class="profile-info-grid">
-                        <div class="info-item">
-                            <label>宠物名称</label>
-                            <span>${pet.name}</span>
-                        </div>
-                        <div class="info-item">
-                            <label>宠物类型</label>
-                            <span>${pet.type}</span>
-                        </div>
-                        <div class="info-item">
-                            <label>品种</label>
-                            <span>${pet.breed}</span>
-                        </div>
-                        <div class="info-item">
-                            <label>性别</label>
-                            <span>${pet.gender}</span>
-                        </div>
-                        <div class="info-item">
-                            <label>出生日期</label>
-                            <span>${pet.birthday}</span>
-                        </div>
-                        <div class="info-item">
-                            <label>体重</label>
-                            <span>${pet.weight}kg</span>
-                        </div>
-                        <div class="info-item">
-                            <label>毛色</label>
-                            <span>${pet.color}</span>
-                        </div>
+ * 渲染档案Tab
+ * @param {Object} pet 宠物数据对象
+ */
+renderProfileTab(pet) {
+    const $profileTab = document.querySelector('#profile-tab');
+    if (!$profileTab) return;
+    
+    $profileTab.innerHTML = `
+        <div class="pet-profile-content">
+            <div class="profile-info-card">
+                <h3><i class="fas fa-info-circle"></i> 基本信息</h3>
+                <div class="profile-info-grid">
+                    <div class="info-item">
+                        <label>宠物名称</label>
+                        <span>${pet.name}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>宠物类型</label>
+                        <span>${pet.type}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>品种</label>
+                        <span>${pet.breed}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>性别</label>
+                        <span>${pet.gender}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>出生日期</label>
+                        <span>${pet.birthday}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>当前体重</label>
+                        <span>${pet.weight}kg</span>
+                    </div>
+                    <div class="info-item">
+                        <label>毛色</label>
+                        <span>${pet.color}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>年龄</label>
+                        <span>${this.calculatePetAge(pet.birthday)}</span>
                     </div>
                 </div>
-                
-                <div class="weight-chart-card">
-                    <h3><i class="fas fa-chart-line"></i> 体重变化</h3>
-                    <div class="weight-chart">
-                        <!-- 这里可以添加图表，使用Chart.js等库 -->
-                        <div style="text-align:center;padding:20px;color:var(--text-tertiary);">体重图表</div>
-                    </div>
-                </div>
-                
-                <div class="personality-card" style="grid-column: 1 / -1;">
-                    <h3><i class="fas fa-heart"></i> 性格特点</h3>
-                    <div class="personality-tags">
-                        ${pet.personality.map(tag => `<span class="personality-tag">${tag}</span>`).join('')}
-                    </div>
+                ${pet.description ? `
+                <div class="info-item full-width">
+                    <label>个性描述</label>
+                    <p>${pet.description}</p>
+                </div>` : ''}
+            </div>
+            
+            <div class="weight-chart-card">
+                <h3><i class="fas fa-chart-line"></i> 体重变化趋势</h3>
+                <div id="weightChart" class="weight-chart"></div>
+            </div>
+            
+            <div class="personality-card" style="grid-column: 1 / -1;">
+                <h3><i class="fas fa-heart"></i> 性格特点</h3>
+                <div class="personality-tags">
+                    ${pet.personality ? pet.personality.map(tag => `<span class="personality-tag">${tag}</span>`).join('') : 
+                      '<span class="tag-empty">暂无性格标签</span>'}
                 </div>
             </div>
-        `;
+        </div>
+    `;
+    
+    // 初始化体重图表
+    this.initWeightECharts(pet);
     }
 
     /**
-     * 渲染成长记录Tab
-     * @param {Object} pet 宠物数据对象
-     */
-    renderGrowthTab(pet) {
-        const $growthTab = document.querySelector('#growth-tab');
-        if (!$growthTab) return;
-        
-        // 按日期排序
-        const sortedRecords = [...(pet.growthRecords || [])].sort((a, b) => 
-            new Date(b.date) - new Date(a.date)
-        );
-        
-        $growthTab.innerHTML = `
-            <div class="growth-content">
-                <div class="growth-header">
-                    <h3><i class="fas fa-calendar-alt"></i> 成长记录</h3>
-                    <button id="add-growth-btn" class="btn primary-btn" data-pet-id="${pet.id}">
-                        <i class="fas fa-plus"></i> 添加记录
-                    </button>
-                </div>
-                
-                ${sortedRecords.length > 0 ? `
-                    <div class="growth-timeline">
-                        ${sortedRecords.map(record => `
-                            <div class="growth-item">
-                                <div class="growth-date">${record.date}</div>
-                                <div class="growth-title">${record.title}</div>
-                                <div class="growth-content-text">${record.content}</div>
-                                <div class="growth-weight">体重: ${record.weight}kg</div>
-                            </div>
-                        `).join('')}
-                    </div>
-                ` : `
-                    <div class="empty-state">
-                        <div class="empty-icon"><i class="fas fa-calendar-alt"></i></div>
-                        <div class="empty-text">
-                            <h3>暂无成长记录</h3>
-                            <p>点击上方按钮添加第一条成长记录</p>
-                        </div>
-                    </div>
-                `}
+ * 渲染成长记录Tab
+ * @param {Object} pet 宠物数据对象
+ */
+renderGrowthTab(pet) {
+    const $growthTab = document.querySelector('#growth-tab');
+    if (!$growthTab) return;
+    
+    // 按日期排序
+    const sortedRecords = [...(pet.growthRecords || [])].sort((a, b) => 
+        new Date(b.date) - new Date(a.date)
+    );
+    
+    // 筛选出驱虫相关的记录
+    const dewormingRecords = sortedRecords.filter(record => 
+        record.title && record.title.includes('驱虫')
+    );
+    
+    $growthTab.innerHTML = `
+        <div class="growth-content">
+            <div class="growth-header">
+                <h3><i class="fas fa-calendar-alt"></i> 成长记录</h3>
+                <button id="add-growth-btn" class="btn primary-btn" data-pet-id="${pet.id}">
+                    <i class="fas fa-plus"></i> 添加记录
+                </button>
             </div>
-        `;
+            
+            ${sortedRecords.length > 0 ? `
+                <!-- 驱虫记录表 -->
+                ${dewormingRecords.length > 0 ? `
+                <div class="deworming-table-container">
+                    <h4>驱虫记录</h4>
+                    <table class="deworming-table">
+                        <thead>
+                            <tr>
+                                <th>日期</th>
+                                <th>类型</th>
+                                <th>药物</th>
+                                <th>备注</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${dewormingRecords.map(record => {
+                                // 解析驱虫信息
+                                const type = record.title.includes('体内') ? '体内' : 
+                                             record.title.includes('体外') ? '体外' : '体内外同驱';
+                                const medicine = record.content && record.content.includes('使用') ? 
+                                               record.content.match(/使用(.*?)\s/)?.[1] || '-' : '-';
+                                const note = record.content || '-';
+                                
+                                return `
+                                <tr>
+                                    <td>${record.date}</td>
+                                    <td>${type}</td>
+                                    <td>${medicine}</td>
+                                    <td>${note}</td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                ` : ''}
+                
+                <!-- 所有成长记录时间轴 -->
+                <div class="growth-timeline">
+                    ${sortedRecords.map(record => `
+                        <div class="growth-item">
+                            <div class="growth-date">${record.date}</div>
+                            <div class="growth-title">${record.title}</div>
+                            <div class="growth-content-text">${record.content}</div>
+                            ${record.weight ? `<div class="growth-weight">体重: ${record.weight}kg</div>` : ''}
+                            <div class="growth-actions">
+                                <button class="btn btn-sm btn-secondary growth-edit-btn" data-record-id="${record.id}">编辑</button>
+                                <button class="btn btn-sm btn-danger growth-delete-btn" data-record-id="${record.id}">删除</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            ` : `
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <div class="empty-text">
+                        <h3>暂无成长记录</h3>
+                        <p>点击上方按钮添加第一条成长记录</p>
+                    </div>
+                </div>
+            `}
+        </div>
+    `;
     }
 
     /**
@@ -572,6 +748,8 @@ class PetManager {
      * 绑定事件
      */
     bindEvents() {
+        // 简化版本，只保留核心功能
+        
         // Tab切换事件
         if (this.$tabsContainer) {
             this.$tabsContainer.addEventListener('click', (e) => {
@@ -583,38 +761,24 @@ class PetManager {
             });
         }
         
-        // 添加宠物按钮事件
-        if (this.$addPetBtn) {
-            this.$addPetBtn.addEventListener('click', () => {
-                this.openAddPetModal();
+        // 添加宠物按钮事件 - 简化版本
+        const addPetBtn = document.getElementById('addPetBtn');
+        if (addPetBtn) {
+            addPetBtn.addEventListener('click', function() {
+                window.location.href = 'pet-add.html';
             });
         }
         
-        // 关闭模态框事件
-        if (this.$closePetModal) {
-            this.$closePetModal.addEventListener('click', () => {
-                this.closePetModal();
+        // 填充数据按钮事件 - 简化版本
+        const fillDataBtn = document.getElementById('fillDataBtn');
+        if (fillDataBtn) {
+            fillDataBtn.addEventListener('click', function() {
+                if (confirm('确定要填充3只猫的示例数据吗？这将覆盖您当前的宠物数据。')) {
+                    // 由于我们已经在getMockData中默认返回3只猫的数据，这里可以简单地刷新页面
+                    window.location.reload();
+                }
             });
         }
-        
-        // 取消宠物按钮事件
-        if (this.$cancelPetBtn) {
-            this.$cancelPetBtn.addEventListener('click', () => {
-                this.closePetModal();
-            });
-        }
-        
-        // 保存宠物按钮事件
-        if (this.$savePetBtn) {
-            this.$savePetBtn.addEventListener('click', () => {
-                this.savePet();
-            });
-        }
-        
-        // 确认删除按钮事件
-        if (this.$confirmDeleteBtn) {
-            this.$confirmDeleteBtn.addEventListener('click', () => {
-                this.confirmDeletePet();
             });
         }
         
@@ -780,18 +944,10 @@ class PetManager {
     }
 
     /**
-     * 打开添加宠物模态框
+     * 打开添加宠物页面（已改为页面跳转）
      */
     openAddPetModal() {
-        this.$modalTitle.textContent = '添加宠物';
-        this.$petForm.reset();
-        this.$avatarPreview.src = 'https://picsum.photos/id/1005/200/200';
-        
-        // 清除表单中的宠物ID
-        this.$petForm.dataset.petId = '';
-        
-        // 显示模态框
-        this.$petModal.classList.add('show');
+        window.location.href = 'pet-add.html';
     }
 
     /**
@@ -989,13 +1145,130 @@ class PetManager {
     }
 
     /**
-     * 初始化图表
-     */
-    initCharts() {
-        // 这里可以添加图表初始化代码
-        // 例如使用Chart.js创建体重变化图表
-        // 暂时省略，因为需要引入额外的库
+ * 初始化图表
+ */
+initCharts() {
+    // 如果没有当前宠物，不初始化图表
+    if (!this.currentPetId) return;
+    
+    const pet = this.pets.find(p => p.id === this.currentPetId);
+    if (!pet) return;
+    
+    // 初始化体重变化折线图
+    this.initWeightECharts(pet);
+}
+
+/**
+ * 使用ECharts初始化体重变化折线图
+ * @param {Object} pet - 宠物数据
+ */
+initWeightECharts(pet) {
+    const chartContainer = document.querySelector('#weightChart');
+    if (!chartContainer) return;
+    
+    // 销毁已有图表实例
+    if (this.weightChartInstance) {
+        this.weightChartInstance.dispose();
     }
+    
+    // 创建图表实例
+    this.weightChartInstance = echarts.init(chartContainer);
+    
+    // 如果没有成长记录，显示提示信息
+    if (!pet.growthRecords || pet.growthRecords.length === 0) {
+        chartContainer.innerHTML = '<div style="text-align: center; padding: 40px 0; color: #999;">暂无体重记录</div>';
+        return;
+    }
+    
+    // 提取并排序体重数据
+    const sortedRecords = [...pet.growthRecords]
+        .filter(record => record.weight !== null && !isNaN(record.weight))
+        .sort((a, b) => new Date(a.date) - new Date(b.date));
+    
+    // 如果过滤后没有有效数据，显示提示信息
+    if (sortedRecords.length === 0) {
+        chartContainer.innerHTML = '<div style="text-align: center; padding: 40px 0; color: #999;">暂无有效的体重记录</div>';
+        return;
+    }
+    
+    const dates = sortedRecords.map(record => record.date);
+    const weights = sortedRecords.map(record => record.weight);
+    
+    // 设置图表配置
+    const option = {
+        tooltip: {
+            trigger: 'axis',
+            formatter: function(params) {
+                const data = params[0];
+                const record = sortedRecords[data.dataIndex];
+                let html = `${data.name}<br/>`;
+                html += `${data.seriesName}: ${data.value}kg`;
+                if (record.title) {
+                    html += `<br/>事件: ${record.title}`;
+                }
+                if (record.content) {
+                    html += `<br/>备注: ${record.content}`;
+                }
+                return html;
+            }
+        },
+        grid: {
+            left: '3%',
+            right: '4%',
+            bottom: '3%',
+            containLabel: true
+        },
+        xAxis: {
+            type: 'category',
+            boundaryGap: false,
+            data: dates,
+            axisLabel: {
+                rotate: 45,
+                fontSize: 12
+            }
+        },
+        yAxis: {
+            type: 'value',
+            name: '体重(kg)',
+            min: Math.max(0, Math.min(...weights) - 0.5),
+            axisLabel: {
+                formatter: '{value} kg'
+            }
+        },
+        series: [{
+            name: '体重',
+            type: 'line',
+            data: weights,
+            smooth: true,
+            symbol: 'circle',
+            symbolSize: 6,
+            lineStyle: {
+                color: '#007bff',
+                width: 2
+            },
+            itemStyle: {
+                color: '#007bff',
+                borderColor: '#fff',
+                borderWidth: 2
+            },
+            areaStyle: {
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                    { offset: 0, color: 'rgba(0, 123, 255, 0.3)' },
+                    { offset: 1, color: 'rgba(0, 123, 255, 0.05)' }
+                ])
+            }
+        }]
+    };
+    
+    // 应用图表配置
+    this.weightChartInstance.setOption(option);
+    
+    // 监听窗口大小变化，重置图表大小
+    window.addEventListener('resize', () => {
+        if (this.weightChartInstance) {
+            this.weightChartInstance.resize();
+        }
+    });
 }
 
 /**

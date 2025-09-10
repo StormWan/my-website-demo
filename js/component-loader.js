@@ -87,55 +87,86 @@ class ComponentLoader {
 // 文档加载完成后执行
 document.addEventListener('DOMContentLoaded', async function() {
   try {
-    // 并行加载导航栏和页脚组件
-    await Promise.all([
-      ComponentLoader.loadNavbar(),
-      ComponentLoader.loadFooter()
-    ]);
+    // 尝试加载导航栏和页脚组件
+    // 添加错误处理，允许在组件加载失败时继续执行
+    const loadNavbarPromise = ComponentLoader.loadNavbar().catch(error => {
+      console.warn(`加载导航栏组件时出错: ${error.message}，使用备用导航`);
+      // 创建简单的备用导航栏
+      const navContainer = document.getElementById('nav-container');
+      if (navContainer) {
+        navContainer.innerHTML = `
+          <nav class="navbar">
+            <div class="container">
+              <a href="../index.html" class="navbar-brand">个人成长空间</a>
+              <div class="navbar-menu">
+                <a href="../index.html" class="nav-link">首页</a>
+                <a href="pets.html" class="nav-link active">宠物</a>
+              </div>
+            </div>
+          </nav>
+        `;
+      }
+    });
     
-    // 初始化导航栏高亮
-    ComponentLoader.initNavbarHighlight();
+    const loadFooterPromise = ComponentLoader.loadFooter().catch(error => {
+      console.warn(`加载页脚组件时出错: ${error.message}`);
+      // 创建简单的备用页脚
+      const footerContainer = document.getElementById('footer-container');
+      if (footerContainer) {
+        footerContainer.innerHTML = `
+          <footer class="footer">
+            <div class="container">
+              <p>© 2023 个人成长空间 - 宠物记录</p>
+            </div>
+          </footer>
+        `;
+      }
+    });
     
-    // 如果nav.js已经加载，手动调用初始化函数
-    if (typeof initNavigation === 'function') {
-      initNavigation();
-    } else {
-      console.warn('nav.js未加载或initNavigation函数未定义');
+    await Promise.all([loadNavbarPromise, loadFooterPromise]);
+    
+    // 尝试初始化导航栏高亮
+    try {
+      ComponentLoader.initNavbarHighlight();
+    } catch (error) {
+      console.warn(`初始化导航高亮时出错: ${error.message}`);
     }
     
-    // 初始化数据管理功能（导入/导出）
-    if (typeof initDataManagement === 'function') {
-      initDataManagement();
-    } else {
-      console.warn('initDataManagement函数未定义');
+    // 尝试调用其他初始化函数，但允许它们失败
+    try {
+      if (typeof initNavigation === 'function') {
+        initNavigation();
+      }
+    } catch (error) {
+      console.warn(`初始化导航功能时出错: ${error.message}`);
     }
     
-    // 更新数据统计显示
-    if (typeof updateStats === 'function') {
-      updateStats();
-    } else {
-      console.warn('updateStats函数未定义');
+    try {
+      if (typeof initDataManagement === 'function') {
+        initDataManagement();
+      }
+    } catch (error) {
+      console.warn(`初始化数据管理功能时出错: ${error.message}`);
     }
     
-    // 初始化键盘快捷键
-    if (typeof initKeyboardShortcuts === 'function') {
-      initKeyboardShortcuts();
-    } else {
-      console.warn('initKeyboardShortcuts函数未定义');
+    try {
+      if (typeof updateStats === 'function') {
+        updateStats();
+      }
+    } catch (error) {
+      console.warn(`更新统计信息时出错: ${error.message}`);
     }
     
-    // 预加载其他页面资源（延迟执行）
-    if (typeof preloadOtherPages === 'function') {
-      setTimeout(preloadOtherPages, 1500);
-    }
-    
-    // 标记组件已加载
+    // 标记组件已加载（或尝试加载）
     document.documentElement.classList.add('components-loaded');
     
     // 触发组件加载完成事件
     const componentsLoadedEvent = new Event('componentsLoaded');
     document.dispatchEvent(componentsLoadedEvent);
   } catch (error) {
-    console.error(`加载公共组件时出错: ${error.message}`);
+    console.error(`加载组件时出现严重错误: ${error.message}`);
+    
+    // 即使出现严重错误，也要确保页面基本功能可用
+    document.documentElement.classList.add('components-loaded');
   }
 });

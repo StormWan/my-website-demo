@@ -762,6 +762,129 @@
     background-color: var(--background-tertiary);
 }
 
+/* 宠物添加页面样式 */
+.pet-add-container {
+    padding: var(--spacing-xl) 0;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.page-header h1 {
+    font-size: var(--font-size-xxl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.pet-form-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background-color: var(--background-primary);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-xl);
+}
+
+.pet-form .form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.pet-form .form-row {
+    margin-bottom: var(--spacing-lg);
+}
+
+.pet-form label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.pet-form input,
+.pet-form select {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-fast);
+}
+
+.pet-form input:focus,
+.pet-form select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.pet-form input::placeholder {
+    color: var(--text-tertiary);
+}
+
+.required {
+    color: var(--danger-color);
+}
+
+.avatar-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.avatar-preview {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--border-color);
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.upload-btn {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    font-size: var(--font-size-sm);
+}
+
+.upload-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+#petAvatar {
+    display: none;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-color);
+}
+
 /* 响应式设计 */
 @media (max-width: 768px) {
     .pet-profile-content {
@@ -796,6 +919,24 @@
     
     .photos-gallery {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    
+    .pet-form-card {
+        padding: var(--spacing-lg);
+        margin: 0 var(--spacing-md);
+    }
+    
+    .pet-form .form-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .form-actions .btn {
+        width: 100%;
     }
     
     .form-row {
