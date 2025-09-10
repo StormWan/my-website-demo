@@ -25,12 +25,16 @@ class PhotoGallery {
         this.nextPhoto = document.getElementById('nextPhoto');
         
         // 数据管理
-        this.photos = [];
-        this.filteredPhotos = [];
-        this.currentPage = 0;
-        this.photosPerPage = 12;
-        this.currentViewIndex = -1;
-        this.currentFilter = 'all';
+    this.photos = [];
+    this.filteredPhotos = [];
+    this.currentPage = 0;
+    this.photosPerPage = 12;
+    this.currentViewIndex = -1;
+    this.currentFilter = 'all';
+    // 当前标签过滤
+    this.currentTags = [];
+    // 是否仅显示已点赞照片
+    this.showLikedOnly = false;
         
         // 占位图配置
         this.placeholderBase = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjUiIHN0cm9rZT0iIzQ5NDk0OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzQ5NDk0OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TWFzdGVyPC90ZXh0Pjwvc3ZnPg==';
@@ -75,7 +79,14 @@ class PhotoGallery {
         
         // 过滤按钮点击事件
         this.filterButtons.forEach(btn => {
-            btn.addEventListener('click', () => this.filterPhotos(btn.dataset.filter));
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                if (filter === 'liked') {
+                    this.toggleLikedPhotos();
+                } else {
+                    this.filterPhotos(filter);
+                }
+            });
         });
         
         // 照片查看器事件
@@ -129,6 +140,24 @@ class PhotoGallery {
     }
     
     /**
+      * 生成随机标签
+      */
+     generateRandomTags() {
+         const availableTags = ['风景', '人物', '建筑', '美食', '旅行', '自然', '城市', '动物', '植物', '艺术'];
+         const tagCount = Math.floor(Math.random() * 2) + 2; // 2-3个标签
+         const selectedTags = [];
+          
+         while (selectedTags.length < tagCount) {
+             const randomTag = availableTags[Math.floor(Math.random() * availableTags.length)];
+             if (!selectedTags.includes(randomTag)) {
+                 selectedTags.push(randomTag);
+             }
+         }
+          
+         return selectedTags;
+     }
+     
+     /**
      * 创建示例照片数据
      */
     createMockPhotos() {
@@ -141,7 +170,12 @@ class PhotoGallery {
             const category = categories[Math.floor(Math.random() * categories.length)];
             
             // 创建带动态高度的占位图
-            const placeholder = `data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAg${height}Ij48cmVjdCB3aWR0aD0iMTAwIiBoZWlnaHQ9Ij${height}IiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjUiIHN0cm9rZT0iIzQ5NDk0OSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzQ5NDk0OSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UGhvdG8g${iPC90ZXh0Pjwvc3ZnPg==`;
+            // 使用正确的Base64编码方式创建SVG占位图
+            const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" width="100" height="${height}">
+              <rect width="100" height="${height}" fill="#f5f5f5" stroke="#ddd" stroke-width="2" opacity="0.5"/>
+              <text x="50%" y="50%" font-family="Arial" font-size="20" fill="#888" text-anchor="middle" dominant-baseline="middle">照片 ${i}</text>
+            </svg>`;
+            const placeholder = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgContent)))}`;
             
             mockPhotos.push({
                 id: `mock-${i}`,
@@ -149,7 +183,11 @@ class PhotoGallery {
                 src: placeholder,
                 date: new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000).toISOString(),
                 category: category,
-                likes: Math.floor(Math.random() * 50)
+                likes: Math.floor(Math.random() * 50),
+                // 用户是否点赞（用于持久化）
+                userLiked: false,
+                // 标签
+                tags: this.generateRandomTags()
             });
         }
         
@@ -188,50 +226,208 @@ class PhotoGallery {
     
     /**
      * 创建单个照片元素
-     * @param {Object} photo - 照片数据
+      * @param {Object} photo - 照片数据
+      * @param {number} index - 照片索引
+      * @returns {HTMLElement} 照片DOM元素
+      */
+     createPhotoElement(photo, index) {
+         const photoItem = document.createElement('div');
+         photoItem.className = 'gallery-item';
+         photoItem.dataset.category = photo.category;
+           
+         // 生成标签HTML
+         const tagsHtml = photo.tags ? photo.tags.map(tag => 
+             `<span class="photo-tag" data-tag="${tag}">${tag}</span>`
+         ).join('') : '';
+          
+         // 创建照片内容
+         photoItem.innerHTML = `
+             <div class="photo-wrapper">
+                 <img src="${photo.src}" alt="${photo.title}" class="gallery-photo">
+                 <div class="photo-overlay">
+                     <h3 class="photo-title">${photo.title}</h3>
+                     <div class="photo-meta">
+                         <span class="photo-date">${this.formatDate(photo.date)}</span>
+                         <span class="photo-category">${this.getCategoryName(photo.category)}</span>
+                     </div>
+                     <div class="photo-actions">
+                         <button class="action-btn like-btn ${photo.userLiked ? 'liked' : ''}" data-index="${index}">
+                             <i class="${photo.userLiked ? 'fas' : 'far'} fa-heart mr-1"></i>
+                             <span>${photo.likes}</span>
+                         </button>
+                     </div>
+                 </div>
+             </div>
+             <div class="photo-info">
+                 <div class="photo-tags">
+                     ${tagsHtml}
+                 </div>
+             </div>
+         `;
+          
+         // 添加点击事件
+         photoItem.querySelector('.photo-wrapper').addEventListener('click', () => {
+             this.openPhotoViewer(index);
+         });
+          
+         // 点赞按钮事件（阻止事件冒泡）
+         const likeBtn = photoItem.querySelector('.like-btn');
+         likeBtn.addEventListener('click', (e) => {
+             e.stopPropagation();
+             this.toggleLike(index);
+         });
+          
+         // 添加标签点击事件
+         const tagElements = photoItem.querySelectorAll('.photo-tag');
+         tagElements.forEach(tagElement => {
+             tagElement.addEventListener('click', (e) => {
+                 e.stopPropagation();
+                 const tag = tagElement.getAttribute('data-tag');
+                 if (this.currentTags.includes(tag)) {
+                     this.removeTagFilter(tag);
+                 } else {
+                     this.addTagFilter(tag);
+                 }
+             });
+         });
+          
+         return photoItem;
+     }
+    
+    /**
+     * 打开照片查看器
      * @param {number} index - 照片索引
-     * @returns {HTMLElement} 照片DOM元素
      */
-    createPhotoElement(photo, index) {
-        const photoItem = document.createElement('div');
-        photoItem.className = 'gallery-item';
-        photoItem.dataset.category = photo.category;
+    openPhotoViewer(index) {
+        if (index < 0 || index >= this.filteredPhotos.length) return;
         
-        // 创建照片内容
-        photoItem.innerHTML = `
-            <div class="photo-wrapper">
-                <img src="${photo.src}" alt="${photo.title}" class="gallery-photo">
-                <div class="photo-overlay">
-                    <h3 class="photo-title">${photo.title}</h3>
-                    <div class="photo-meta">
-                        <span class="photo-date">${this.formatDate(photo.date)}</span>
-                        <span class="photo-category">${this.getCategoryName(photo.category)}</span>
-                    </div>
-                    <div class="photo-actions">
-                        <button class="action-btn like-btn" data-index="${index}">
-                            <i class="far fa-heart mr-1"></i>
-                            <span>${photo.likes}</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
+        this.currentViewIndex = index;
+        const photo = this.filteredPhotos[index];
+        
+        // 更新模态框内容
+        this.modalPhoto.src = photo.src;
+        this.modalPhotoTitle.textContent = photo.title;
+        this.modalLikeCount.textContent = photo.likes;
+        this.modalLikeBtn.classList.toggle('liked', photo.userLiked);
+        this.modalLikeBtn.querySelector('i').className = photo.userLiked ? 'fas fa-heart mr-1' : 'far fa-heart mr-1';
+        
+        // 显示照片信息
+        this.modalPhotoInfo = this.modalPhotoInfo || document.createElement('div');
+        this.modalPhotoInfo.className = 'modal-photo-info';
+        
+        // 检查modalPhotoTitle的父元素是否已包含modalPhotoInfo
+        const modalContent = this.modalPhotoTitle.parentElement;
+        if (!modalContent.contains(this.modalPhotoInfo)) {
+            modalContent.appendChild(this.modalPhotoInfo);
+        }
+        
+        this.modalPhotoInfo.innerHTML = `
+            <p><strong>分类:</strong> ${this.getCategoryName(photo.category)}</p>
+            <p><strong>日期:</strong> ${this.formatDate(photo.date)}</p>
+            <p><strong>标签:</strong> ${photo.tags ? photo.tags.join(', ') : '无'}</p>
         `;
         
-        // 添加点击事件
-        photoItem.querySelector('.photo-wrapper').addEventListener('click', () => {
-            this.openPhotoViewer(index);
-        });
-        
-        // 点赞按钮事件（阻止事件冒泡）
-        const likeBtn = photoItem.querySelector('.like-btn');
-        likeBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            this.toggleLike(index);
-        });
-        
-        return photoItem;
+        // 显示模态框
+        this.photoViewerModal.classList.add('show');
+        document.body.style.overflow = 'hidden'; // 防止背景滚动
     }
     
+
+    
+    /**
+     * 更新过滤后的照片列表
+     */
+    updateFilteredPhotos() {
+        this.filteredPhotos = this.photos.filter(photo => {
+            // 分类过滤
+            if (this.currentFilter !== 'all' && photo.category !== this.currentFilter) {
+                return false;
+            }
+            
+            // 标签过滤
+            if (this.currentTags.length > 0 && !this.currentTags.some(tag => photo.tags.includes(tag))) {
+                return false;
+            }
+            
+            // 已点赞过滤
+            if (this.showLikedOnly && !photo.userLiked) {
+                return false;
+            }
+            
+            return true;
+        });
+        
+        this.renderPhotos();
+        this.updateTagFilters();
+    },
+    
+    /**
+     * 添加标签过滤
+     */
+    addTagFilter(tag) {
+        if (!this.currentTags.includes(tag)) {
+            this.currentTags.push(tag);
+            this.updateFilteredPhotos();
+        }
+    },
+    
+    /**
+     * 移除标签过滤
+     */
+    removeTagFilter(tag) {
+        const index = this.currentTags.indexOf(tag);
+        if (index > -1) {
+            this.currentTags.splice(index, 1);
+            this.updateFilteredPhotos();
+        }
+    },
+    
+    /**
+     * 切换已点赞照片显示
+     */
+    toggleLikedPhotos() {
+        this.showLikedOnly = !this.showLikedOnly;
+        this.updateFilteredPhotos();
+        
+        // 更新已点赞按钮状态
+        const likedBtn = document.getElementById('likedFilterBtn');
+        if (likedBtn) {
+            likedBtn.classList.toggle('active', this.showLikedOnly);
+        }
+    },
+    
+    /**
+     * 更新标签过滤UI
+     */
+    updateTagFilters() {
+        const tagContainer = document.getElementById('tagFilters');
+        if (!tagContainer) return;
+        
+        // 清空现有标签
+        tagContainer.innerHTML = '';
+        
+        // 获取所有唯一标签
+        const allTags = new Set();
+        this.photos.forEach(photo => {
+            photo.tags.forEach(tag => allTags.add(tag));
+        });
+        
+        // 创建标签按钮
+        allTags.forEach(tag => {
+            const tagBtn = document.createElement('button');
+            tagBtn.className = `tag-filter-btn px-3 py-1 m-1 rounded-full text-sm ${this.currentTags.includes(tag) ? 'active bg-primary text-white' : 'bg-gray-200 text-gray-700'}`;
+            tagBtn.textContent = tag;
+            tagBtn.addEventListener('click', () => {
+                if (this.currentTags.includes(tag)) {
+                    this.removeTagFilter(tag);
+                } else {
+                    this.addTagFilter(tag);
+                }
+            });
+            tagContainer.appendChild(tagBtn);
+        });
+    },
+
     /**
      * 加载更多照片
      */
@@ -292,43 +488,67 @@ class PhotoGallery {
     handlePhotoUpload(e) {
         const files = e.target.files;
         if (!files || files.length === 0) return;
+
+        // 显示分类选择弹窗
+        const categoryOptions = {
+            travel: '旅行',
+            food: '美食',
+            nature: '自然',
+            people: '人物'
+        };
         
-        const uploadPromises = Array.from(files).map((file, index) => {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const newPhoto = {
-                        id: `upload-${Date.now()}-${index}`,
-                        title: file.name.split('.').slice(0, -1).join('.'),
-                        src: event.target.result,
-                        date: new Date().toISOString(),
-                        category: 'travel', // 默认分类
-                        likes: 0
+        let categorySelectHTML = '<div style="margin-bottom: 10px;"><label>请选择照片分类：</label><select id="uploadCategory" style="width: 100%; padding: 5px;">';
+        for (const [key, value] of Object.entries(categoryOptions)) {
+            categorySelectHTML += `<option value="${key}">${value}</option>`;
+        }
+        categorySelectHTML += '</select></div>';
+        
+        // 使用自定义弹窗代替alert
+        if (confirm(`你将上传${files.length}张照片。\n点击确定继续，点击取消取消上传。`)) {
+            const category = prompt('请输入照片分类：\n1. travel (旅行)\n2. food (美食)\n3. nature (自然)\n4. people (人物)\n\n如果不输入，将默认为旅行');
+            
+            const selectedCategory = ['travel', 'food', 'nature', 'people'].includes(category) ? category : 'travel';
+
+            const uploadPromises = Array.from(files).map((file, index) => {
+                return new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        const newPhoto = {
+                            id: `upload-${Date.now()}-${index}`,
+                            title: file.name.split('.').slice(0, -1).join('.'),
+                            src: event.target.result,
+                            date: new Date().toISOString(),
+                            category: selectedCategory, // 用户选择的分类
+                            likes: 0,
+                            userLiked: false,
+                            tags: this.generateRandomTags() // 生成随机标签
+                        };
+                        
+                        resolve(newPhoto);
                     };
-                    
-                    resolve(newPhoto);
-                };
-                reader.readAsDataURL(file);
+                    reader.readAsDataURL(file);
+                });
             });
-        });
-        
-        Promise.all(uploadPromises).then(newPhotos => {
-            // 添加新照片到数组开头
-            this.photos.unshift(...newPhotos);
-            
-            // 保存到localStorage
-            StorageManager.setItem(StorageManager.KEYS.PHOTOS, this.photos);
-            
-            // 重新过滤和渲染
-            this.filterPhotos(this.currentFilter);
-            
-            // 显示成功提示
-            alert(`成功上传了${newPhotos.length}张照片！`);
-        }).catch(error => {
-            console.error('上传照片失败:', error);
-            alert('上传失败，请重试！');
-        });
-        
+
+            Promise.all(uploadPromises).then(newPhotos => {
+                // 添加新照片到数组开头
+                this.photos.unshift(...newPhotos);
+
+                // 保存到localStorage
+                StorageManager.setItem(StorageManager.KEYS.PHOTOS, this.photos);
+
+                // 重新过滤和渲染
+                this.filterPhotos(this.currentFilter);
+                this.updateTagFilters();
+
+                // 显示成功提示
+                alert(`成功上传了${newPhotos.length}张照片！`);
+            }).catch(error => {
+                console.error('上传照片失败:', error);
+                alert('上传失败，请重试！');
+            });
+        }
+
         // 清空文件输入
         this.photoUpload.value = '';
     }
@@ -389,23 +609,41 @@ class PhotoGallery {
         // 查找原照片数组中的索引
         const originalIndex = this.photos.findIndex(p => p.id === photo.id);
         
-        // 更新点赞数
+        // 更新点赞数和点赞状态
         if (originalIndex !== -1) {
-            this.photos[originalIndex].likes++;
-            this.filteredPhotos[targetIndex].likes++;
+            const originalPhoto = this.photos[originalIndex];
+            const filteredPhoto = this.filteredPhotos[targetIndex];
+            
+            if (originalPhoto.userLiked) {
+                // 取消点赞
+                originalPhoto.likes--;
+                filteredPhoto.likes--;
+                originalPhoto.userLiked = false;
+            } else {
+                // 点赞
+                originalPhoto.likes++;
+                filteredPhoto.likes++;
+                originalPhoto.userLiked = true;
+            }
             
             // 保存到localStorage
             StorageManager.setItem(StorageManager.KEYS.PHOTOS, this.photos);
             
             // 更新UI
             if (this.photoViewerModal.classList.contains('show') && index === null) {
-                this.modalLikeCount.textContent = this.filteredPhotos[targetIndex].likes;
+                this.modalLikeCount.textContent = filteredPhoto.likes;
+                this.modalLikeBtn.classList.toggle('liked', filteredPhoto.userLiked);
             }
             
-            // 更新瀑布流中的点赞数
+            // 更新瀑布流中的点赞数和状态
             const likeBtns = document.querySelectorAll(`.like-btn[data-index="${targetIndex}"]`);
             likeBtns.forEach(btn => {
-                btn.querySelector('span').textContent = this.filteredPhotos[targetIndex].likes;
+                btn.querySelector('span').textContent = filteredPhoto.likes;
+                btn.classList.toggle('liked', filteredPhoto.userLiked);
+                const heartIcon = btn.querySelector('i');
+                if (heartIcon) {
+                    heartIcon.className = filteredPhoto.userLiked ? 'fas fa-heart mr-1' : 'far fa-heart mr-1';
+                }
             });
         }
     }
