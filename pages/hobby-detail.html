@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兴趣爱好详情 - 个人网站</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/hobbies.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header id="navbar"></header>
+
+    <!-- 主内容区域 -->
+    <main class="hobby-detail-main">
+        <div class="container">
+            <div class="section-title">
+                <h1>兴趣爱好详情</h1>
+                <a href="hobbies.html" class="back-btn">
+                    <i class="fas fa-arrow-left mr-2"></i>返回兴趣爱好列表
+                </a>
+            </div>
+
+            <!-- 兴趣爱好详情内容 -->
+            <div class="hobby-detail-container">
+                <div id="hobby-detail-content" class="hobby-detail-content">
+                    <!-- 加载中状态 -->
+                    <div id="loading-state" class="loading-state">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>加载中...</p>
+                    </div>
+                    
+                    <!-- 详情内容将通过JavaScript动态生成 -->
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="detail-actions">
+                    <button id="edit-hobby-btn" class="btn secondary-btn">
+                        <i class="fas fa-edit mr-2"></i>编辑
+                    </button>
+                    <button id="delete-hobby-btn" class="btn secondary-btn">
+                        <i class="fas fa-trash mr-2"></i>删除
+                    </button>
+                    <a href="hobbies.html" class="btn primary-btn">
+                        <i class="fas fa-arrow-left mr-2"></i>返回
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer id="footer"></footer>
+
+    <!-- Toast通知 -->
+    <div id="toastNotification" class="toast-notification">
+        操作成功！
+    </div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/hobby-detail.js"></script>
+</body>
+</html>

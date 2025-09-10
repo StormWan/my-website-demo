@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书笔记 - 个人成长空间</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/books.css">
+    <link rel="stylesheet" href="../css/book-notes.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏容器 -->
+    <div id="nav-container"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <section class="notes-section">
+                <div class="section-title">
+                    <h2 id="notesTitle">读书笔记</h2>
+                    <a href="books.html" class="back-btn">
+                        <i class="fas fa-arrow-left mr-2"></i>返回书架
+                    </a>
+                </div>
+                
+                <div class="book-info">
+                    <div class="book-cover-large">
+                        <img id="bookCover" src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 viewBox%3D%220 0 300 400%22%3E%3Crect width%3D%22300%22 height%3D%22400%22 fill%3D%22%23FFFFFF%22 fill-opacity%3D%220.5%22 stroke%3D%22%23494949%22 stroke-width%3D%222%22%2F%3E%3Ctext x%3D%2250%25%22 y%3D%2250%25%22 font-family%3D%22Arial%22 font-size%3D%2224%22 fill%3D%22%23494949%22 text-anchor%3D%22middle%22%3EBook%3C%2Ftext%3E%3C%2Fsvg%3E" alt="书籍封面">
+                    </div>
+                    <div class="book-details">
+                        <h3 id="bookTitle"></h3>
+                        <p id="bookAuthor" class="author"></p>
+                        <div id="bookRating" class="rating"></div>
+                        <p id="bookReadDate" class="read-date"></p>
+                        <span id="bookStatus" class="status-badge"></span>
+                    </div>
+                </div>
+                
+                <!-- 笔记添加区域 -->
+                <div class="note-input-container">
+                    <textarea id="noteInput" class="note-input" placeholder="添加新的读书笔记..."></textarea>
+                    <button id="addNoteBtn" class="add-note-btn">
+                        <i class="fas fa-plus"></i> 保存笔记
+                    </button>
+                </div>
+                
+                <!-- 笔记列表区域 -->
+                <div class="notes-container">
+                    <h3 class="notes-heading">全部笔记</h3>
+                    <div id="notesList" class="notes-list">
+                        <!-- 笔记列表将通过JavaScript动态加载 -->
+                    </div>
+                    
+                    <!-- 空状态提示 -->
+                    <div id="emptyNotes" class="empty-notes" style="display: none;">
+                        <i class="far fa-sticky-note"></i>
+                        <p>还没有读书笔记，快来添加第一条吧！</p>
+                    </div>
+                </div>
+                
+                <!-- Toast通知 -->
+                <div id="toastNotification" class="toast-notification">
+                    操作成功！
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/book-notes.js"></script>
+    
+
+</body>
+</html>

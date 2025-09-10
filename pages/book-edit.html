@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑书籍 - 个人成长空间</title>
+    <!-- 引入CSS文件 -->
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/nav.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/books.css">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 导航栏容器 -->
+    <div id="nav-container"></div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <section class="edit-book-section">
+                <div class="section-title">
+                    <h2 id="editTitle">编辑书籍信息</h2>
+                    <div class="title-actions">
+                        <a href="books.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left mr-2"></i>取消
+                        </a>
+                        <button id="saveBookBtn" class="btn btn-primary">
+                            <i class="fas fa-save mr-2"></i>保存
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 书籍编辑表单 -->
+                <form id="bookForm" class="book-form">
+                    <!-- 封面上传区域 -->
+                    <div class="form-group cover-upload-group">
+                        <label for="coverUpload">书籍封面</label>
+                        <div class="cover-upload-container">
+                            <div class="cover-preview-wrapper">
+                                <img id="coverPreview" src="" alt="封面预览" class="cover-preview">
+                                <input type="file" id="bookCover" accept="image/*" style="display: none;">
+                                <div class="cover-upload-overlay">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            </div>
+                            <p class="form-hint">点击图片上传封面，支持JPG、PNG等格式</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 书籍基本信息 -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookTitle">书名 <span class="required">*</span></label>
+                            <input type="text" id="bookTitle" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bookAuthor">作者</label>
+                            <input type="text" id="bookAuthor" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookRating">评分</label>
+                            <div class="rating-input-group">
+                                <input type="range" id="bookRating" min="0" max="5" step="1" value="0">
+                                <span id="ratingValue" class="rating-value">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bookReadDate">阅读日期</label>
+                            <input type="date" id="bookReadDate" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bookNotes">最新笔记</label>
+                        <textarea id="bookNotes" class="form-control" rows="4" placeholder="输入书籍笔记..."></textarea>
+                        <p class="form-hint">如需查看或管理所有笔记，请保存后在书籍详情中查看</p>
+                    </div>
+                </form>
+                
+                <!-- 删除书籍按钮 -->
+                <div class="delete-section">
+                    <button id="deleteBookBtn" class="btn btn-danger delete-btn">
+                        <i class="fas fa-trash-alt mr-2"></i>删除书籍
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 页脚容器 -->
+    <div id="footer-container"></div>
+
+    <!-- 引入JavaScript文件 -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/book-edit.js"></script>
+</body>
+</html>

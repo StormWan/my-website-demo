@@ -101,135 +101,13 @@
     <!-- 页脚 -->
     <footer id="footer"></footer>
 
-    <!-- 兴趣爱好模态框 -->
-    <div id="hobby-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">添加兴趣爱好</h3>
-                <button class="close-modal" aria-label="关闭">×</button>
-            </div>
-            <div class="modal-body">
-                <form id="hobby-form">
-                    <div class="form-group">
-                        <label for="hobby-name" class="form-label">兴趣名称</label>
-                        <input type="text" id="hobby-name" class="form-control" placeholder="请输入兴趣名称" required>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="hobby-category" class="form-label">兴趣分类</label>
-                        <select id="hobby-category" class="form-control" required>
-                            <option value="sports">运动健身</option>
-                            <option value="arts">艺术创作</option>
-                            <option value="tech">科技数码</option>
-                            <option value="reading">阅读学习</option>
-                            <option value="other">其他爱好</option>
-                        </select>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="hobby-description" class="form-label">兴趣描述</label>
-                        <textarea id="hobby-description" class="form-control" rows="4" placeholder="请描述一下这个兴趣爱好"></textarea>
-                    </div>
-                    
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="hobby-start-date" class="form-label">开始时间</label>
-                            <input type="date" id="hobby-start-date" class="form-control" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="hobby-status" class="form-label">当前状态</label>
-                            <select id="hobby-status" class="form-control" required>
-                                <option value="active">活跃中</option>
-                                <option value="paused">已暂停</option>
-                                <option value="completed">已完成</option>
-                            </select>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="hobby-skill-level" class="form-label">技能水平</label>
-                        <div class="skill-level-selector">
-                            <input type="range" id="hobby-skill-level" min="1" max="5" value="1" class="skill-range">
-                            <div class="skill-level-labels">
-                                <span>初级</span>
-                                <span>中级</span>
-                                <span>高级</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="hobby-icon" class="form-label">兴趣图标</label>
-                        <div class="icon-selector">
-                            <button type="button" class="icon-option" data-icon="fas fa-running"><i class="fas fa-running"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-paint-brush"><i class="fas fa-paint-brush"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-code"><i class="fas fa-code"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-book"><i class="fas fa-book"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-music"><i class="fas fa-music"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-camera"><i class="fas fa-camera"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-cooking"><i class="fas fa-utensils"></i></button>
-                            <button type="button" class="icon-option" data-icon="fas fa-gamepad"><i class="fas fa-gamepad"></i></button>
-                        </div>
-                        <input type="hidden" id="hobby-icon-value" value="fas fa-heart">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="hobby-image" class="form-label">兴趣图片</label>
-                        <div class="image-upload">
-                            <img id="hobby-image-preview" src="https://picsum.photos/400/200" alt="兴趣图片预览" class="image-preview">
-                            <input type="file" id="hobby-image" class="image-input" accept="image/*">
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button id="cancel-hobby-btn" class="btn secondary-btn">取消</button>
-                <button id="save-hobby-btn" class="btn primary-btn">保存</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 兴趣详情模态框 -->
-    <div id="hobby-detail-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">兴趣详情</h3>
-                <button class="close-detail-modal" aria-label="关闭">×</button>
-            </div>
-            <div class="modal-body">
-                <div class="hobby-detail-content">
-                    <!-- 兴趣详情内容会通过JavaScript动态生成 -->
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id="edit-detail-hobby-btn" class="btn secondary-btn">编辑</button>
-                <button id="delete-detail-hobby-btn" class="btn secondary-btn">删除</button>
-                <button id="close-detail-modal-btn" class="btn primary-btn">关闭</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- 删除确认模态框 -->
-    <div id="delete-confirm-modal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3 class="modal-title">确认删除</h3>
-                <button class="close-confirm-modal" aria-label="关闭">×</button>
-            </div>
-            <div class="modal-body">
-                <p>您确定要删除这个兴趣爱好吗？此操作无法撤销。</p>
-            </div>
-            <div class="modal-footer">
-                <button id="cancel-delete-btn" class="btn secondary-btn">取消</button>
-                <button id="confirm-delete-btn" class="btn primary-btn">确认删除</button>
-            </div>
-        </div>
-    </div>
+        <!-- 模态框已被移除，交互方式已改为页面跳转 -->
 
     <!-- 引入JavaScript文件 -->
     <script src="../js/storage.js"></script>
     <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
     <script src="../js/hobbies.js"></script>
 </body>
 </html>

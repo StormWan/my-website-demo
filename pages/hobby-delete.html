@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>删除兴趣爱好 - 个人网站</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入自定义样式 -->
+    <link rel="stylesheet" href="../css/main.css">
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#6b7280',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444',
+                        light: '#f3f4f6',
+                        dark: '#1f2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .btn {
+                @apply px-4 py-2 rounded-lg transition-all duration-300 font-medium;
+            }
+            .primary-btn {
+                @apply bg-primary text-white hover:bg-primary/90 active:bg-primary/80;
+            }
+            .secondary-btn {
+                @apply bg-gray-200 text-gray-800 hover:bg-gray-300 active:bg-gray-400;
+            }
+            .danger-btn {
+                @apply bg-danger text-white hover:bg-danger/90 active:bg-danger/80;
+            }
+            .card {
+                @apply bg-white rounded-xl shadow-md p-6 transition-all duration-300 hover:shadow-lg;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="w-full bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <a href="../index.html" class="text-2xl font-bold text-primary">我的个人网站</a>
+            </div>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="../index.html" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="hobbies.html" class="text-primary font-medium">兴趣爱好</a>
+                <a href="book-notes.html" class="text-gray-700 hover:text-primary transition-colors">读书笔记</a>
+                <a href="about.html" class="text-gray-700 hover:text-primary transition-colors">关于我</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-gray-700 focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 space-y-2">
+                <a href="../index.html" class="block py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="hobbies.html" class="block py-2 text-primary font-medium">兴趣爱好</a>
+                <a href="book-notes.html" class="block py-2 text-gray-700 hover:text-primary transition-colors">读书笔记</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-primary transition-colors">关于我</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <div class="max-w-md mx-auto">
+            <div class="card text-center">
+                <div class="delete-icon mb-6">
+                    <i class="fa fa-exclamation-triangle text-danger text-5xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">确认删除</h2>
+                <p class="text-gray-600 mb-8" id="delete-confirm-text">
+                    您确定要删除这个兴趣爱好吗？此操作无法撤销。
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button id="cancel-delete-btn" class="btn secondary-btn">
+                        <i class="fa fa-times mr-2"></i>取消
+                    </button>
+                    <button id="confirm-delete-btn" class="btn danger-btn">
+                        <i class="fa fa-trash mr-2"></i>确认删除
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p>&copy; 2023 我的个人网站. 保留所有权利.</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fa fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast 通知 -->
+    <div id="toastNotification" class="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        操作成功
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../js/storage.js"></script>
+    <script src="../js/component-loader.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/nav.js"></script>
+    <script src="../js/hobby-delete.js"></script>
+</body>
+</html>

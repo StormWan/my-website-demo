@@ -1,0 +1,450 @@
+/* 读书笔记页面专用样式 */
+
+/* CSS变量定义 */
+:root {
+    --notes-bg-color: #f8f9fa;
+    --notes-card-bg: #ffffff;
+    --notes-primary-color: #4a6fa5;
+    --notes-secondary-color: #6b8cbe;
+    --notes-accent-color: #e76f51;
+    --notes-text-primary: #333333;
+    --notes-text-secondary: #666666;
+    --notes-text-light: #888888;
+    --notes-border-color: #e0e0e0;
+    --notes-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --notes-border-radius: 12px;
+    --notes-transition: all 0.3s ease;
+}
+
+/* 主内容区域样式 */
+.main-content {
+    background-color: var(--notes-bg-color);
+    min-height: calc(100vh - 200px);
+}
+
+/* 笔记页面容器 */
+.notes-section {
+    background-color: var(--notes-card-bg);
+    border-radius: var(--notes-border-radius);
+    box-shadow: var(--notes-shadow);
+    padding: 2rem;
+    margin: 2rem 0;
+}
+
+/* 页面标题区域 */
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--notes-border-color);
+}
+
+.section-title h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--notes-text-primary);
+    margin: 0;
+}
+
+/* 返回按钮样式 */
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    color: var(--notes-secondary-color);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--notes-border-radius);
+    transition: var(--notes-transition);
+}
+
+.back-btn:hover {
+    background-color: rgba(74, 111, 165, 0.08);
+    color: var(--notes-primary-color);
+}
+
+.back-btn i {
+    margin-right: 0.5rem;
+}
+
+/* 书籍信息区域 */
+.book-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    padding: 1.5rem;
+    background-color: rgba(74, 111, 165, 0.05);
+    border-radius: var(--notes-border-radius);
+}
+
+/* 书籍封面样式 */
+.book-cover-large {
+    flex-shrink: 0;
+}
+
+.book-cover-large img {
+    width: 160px;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--notes-shadow);
+    transition: transform 0.3s ease;
+}
+
+.book-cover-large img:hover {
+    transform: translateY(-3px);
+}
+
+/* 书籍详情样式 */
+.book-details {
+    flex: 1;
+}
+
+.book-details h3 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--notes-text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.author {
+    font-size: 1.1rem;
+    color: var(--notes-text-secondary);
+    margin: 0 0 1rem 0;
+}
+
+/* 评分样式 */
+.rating {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.rating i {
+    font-size: 1.2rem;
+    margin-right: 3px;
+    color: #ffc107;
+}
+
+.rating-text {
+    margin-left: 0.5rem;
+    font-size: 1rem;
+    color: var(--notes-text-secondary);
+    font-weight: 500;
+}
+
+.read-date {
+    font-size: 0.95rem;
+    color: var(--notes-text-light);
+    margin: 0 0 1rem 0;
+}
+
+/* 状态徽章样式 */
+.status-badge {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.read {
+    background-color: #4ade80;
+    color: #ffffff;
+}
+
+.status-badge.reading {
+    background-color: #fb923c;
+    color: #ffffff;
+}
+
+/* 笔记容器样式 */
+.notes-container {
+    margin-bottom: 2rem;
+}
+
+.notes-heading {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--notes-text-primary);
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    align-items: center;
+}
+
+.notes-heading::before {
+    content: "📝";
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* 笔记输入框样式 */
+.note-input-container {
+    background-color: var(--notes-bg-color);
+    border-radius: var(--notes-border-radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: var(--notes-transition);
+}
+
+.note-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem;
+    border: 2px solid var(--notes-border-color);
+    border-radius: var(--notes-border-radius);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    transition: var(--notes-transition);
+    background-color: var(--notes-card-bg);
+    color: var(--notes-text-primary);
+}
+
+.note-input:focus {
+    outline: none;
+    border-color: var(--notes-secondary-color);
+    box-shadow: 0 0 0 3px rgba(107, 140, 190, 0.1);
+}
+
+.note-input::placeholder {
+    color: var(--notes-text-light);
+}
+
+.add-note-btn {
+    margin-top: 1rem;
+    padding: 0.75rem 2rem;
+    background-color: var(--notes-primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--notes-border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--notes-transition);
+    display: inline-flex;
+    align-items: center;
+}
+
+.add-note-btn:hover {
+    background-color: var(--notes-secondary-color);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(74, 111, 165, 0.3);
+}
+
+.add-note-btn i {
+    margin-right: 0.5rem;
+}
+
+/* 笔记列表样式 */
+.notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* 笔记项样式 */
+.note-item {
+    background-color: var(--notes-card-bg);
+    border: 1px solid var(--notes-border-color);
+    border-radius: var(--notes-border-radius);
+    padding: 1.5rem;
+    transition: var(--notes-transition);
+    position: relative;
+}
+
+.note-item:hover {
+    border-color: var(--notes-secondary-color);
+    box-shadow: var(--notes-shadow);
+    transform: translateY(-1px);
+}
+
+/* 笔记日期样式 */
+.note-date {
+    font-size: 0.85rem;
+    color: var(--notes-text-light);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* 笔记内容样式 */
+.note-content {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--notes-text-primary);
+    margin-bottom: 1rem;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+/* 笔记操作按钮样式 */
+.note-actions {
+    display: flex;
+    gap: 0.5rem;
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    opacity: 0;
+    transition: var(--notes-transition);
+}
+
+.note-item:hover .note-actions {
+    opacity: 1;
+}
+
+.note-action-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--notes-transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.edit-btn {
+    background-color: #f3f4f6;
+    color: var(--notes-text-secondary);
+}
+
+.edit-btn:hover {
+    background-color: var(--notes-secondary-color);
+    color: white;
+}
+
+.delete-btn {
+    background-color: #f3f4f6;
+    color: var(--notes-text-secondary);
+}
+
+.delete-btn:hover {
+    background-color: var(--notes-accent-color);
+    color: white;
+}
+
+/* 空状态样式 */
+.empty-notes {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--notes-text-light);
+}
+
+.empty-notes i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.empty-notes p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+/* Toast通知样式 */
+.toast-notification {
+    position: fixed;
+    top: 2rem;
+    right: 2rem;
+    background-color: #22c55e;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: var(--notes-border-radius);
+    box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+    font-weight: 600;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .notes-section {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+    
+    .section-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .book-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .book-cover-large img {
+        width: 140px;
+        height: 210px;
+    }
+    
+    .notes-heading {
+        font-size: 1.3rem;
+    }
+    
+    .note-item {
+        padding: 1.25rem;
+    }
+    
+    .note-actions {
+        position: relative;
+        top: auto;
+        right: auto;
+        opacity: 1;
+        margin-top: 1rem;
+        justify-content: center;
+    }
+    
+    .toast-notification {
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        text-align: center;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.note-item {
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* 笔记项交错动画延迟 */
+.note-item:nth-child(2n) {
+    animation-delay: 0.1s;
+}
+
+.note-item:nth-child(3n) {
+    animation-delay: 0.2s;
+}
+
+.note-item:nth-child(4n) {
+    animation-delay: 0.3s;
+}

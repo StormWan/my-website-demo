@@ -210,57 +210,7 @@ class HobbyManager {
         
         // 添加兴趣爱好按钮点击事件
         this.$addHobbyBtn.addEventListener('click', () => {
-            this.openAddHobbyModal();
-        });
-        
-        // 关闭模态框事件
-        this.$closeModal.addEventListener('click', () => {
-            this.closeHobbyModal();
-        });
-        
-        this.$closeDetailModal.addEventListener('click', () => {
-            this.closeHobbyDetailModal();
-        });
-        
-        this.$closeConfirmModal.addEventListener('click', () => {
-            this.closeDeleteConfirmModal();
-        });
-        
-        // 取消按钮点击事件
-        this.$cancelHobbyBtn.addEventListener('click', () => {
-            this.closeHobbyModal();
-        });
-        
-        this.$closeDetailModalBtn.addEventListener('click', () => {
-            this.closeHobbyDetailModal();
-        });
-        
-        this.$cancelDeleteBtn.addEventListener('click', () => {
-            this.closeDeleteConfirmModal();
-        });
-        
-        // 保存按钮点击事件
-        this.$saveHobbyBtn.addEventListener('click', () => {
-            this.saveHobby();
-        });
-        
-        // 编辑按钮点击事件
-        this.$editDetailHobbyBtn.addEventListener('click', () => {
-            const hobbyId = this.$hobbyDetailModal.dataset.hobbyId;
-            this.closeHobbyDetailModal();
-            this.openEditHobbyModal(hobbyId);
-        });
-        
-        // 删除按钮点击事件
-        this.$deleteDetailHobbyBtn.addEventListener('click', () => {
-            const hobbyId = this.$hobbyDetailModal.dataset.hobbyId;
-            this.closeHobbyDetailModal();
-            this.openDeleteConfirmModal(hobbyId);
-        });
-        
-        // 确认删除按钮点击事件
-        this.$confirmDeleteBtn.addEventListener('click', () => {
-            this.confirmDeleteHobby();
+            this.navigateToAdd();
         });
         
         // 加载更多按钮点击事件
@@ -428,9 +378,9 @@ class HobbyManager {
             </div>
         `;
         
-        // 添加点击事件
+        // 添加点击事件 - 跳转到详情页
         card.addEventListener('click', () => {
-            this.openHobbyDetailModal(hobby.id);
+            this.navigateToDetail(hobby.id);
         });
         
         return card;
@@ -462,254 +412,45 @@ class HobbyManager {
     }
 
     /**
-     * 打开添加兴趣爱好模态框
+     * 跳转到添加页面
      */
-    openAddHobbyModal() {
-        this.$modalTitle.textContent = '添加兴趣爱好';
-        this.$hobbyForm.reset();
-        
-        // 设置默认值
-        const today = new Date().toISOString().split('T')[0];
-        this.$hobbyStartDate.value = today;
-        this.$hobbyImagePreview.src = 'https://picsum.photos/400/200';
-        
-        // 清除表单中的兴趣爱好ID
-        this.$hobbyForm.dataset.hobbyId = '';
-        
-        // 重置图标选择
-        this.$hobbyIconOptions.forEach(option => option.classList.remove('active'));
-        const defaultIcon = this.$hobbyIconOptions[0];
-        defaultIcon.classList.add('active');
-        this.$hobbyIconValue.value = defaultIcon.dataset.icon;
-        
-        // 显示模态框
-        this.$hobbyModal.classList.add('show');
+    navigateToAdd() {
+        window.location.href = 'hobby-edit.html';
     }
 
     /**
-     * 打开编辑兴趣爱好模态框
+     * 跳转到编辑页面
      * @param {string} hobbyId 兴趣爱好ID
      */
-    openEditHobbyModal(hobbyId) {
-        const hobby = this.hobbies.find(h => h.id === hobbyId);
-        if (!hobby) return;
-        
-        this.$modalTitle.textContent = '编辑兴趣爱好';
-        
-        // 填充表单数据
-        this.$hobbyName.value = hobby.name;
-        this.$hobbyCategory.value = hobby.category;
-        this.$hobbyDescription.value = hobby.description;
-        this.$hobbyStartDate.value = hobby.startDate;
-        this.$hobbyStatus.value = hobby.status;
-        this.$hobbySkillLevel.value = hobby.skillLevel;
-        this.$hobbyImagePreview.src = hobby.image;
-        
-        // 更新图标选择
-        this.$hobbyIconOptions.forEach(option => {
-            option.classList.toggle('active', option.dataset.icon === hobby.icon);
-        });
-        this.$hobbyIconValue.value = hobby.icon;
-        
-        // 保存兴趣爱好ID到表单
-        this.$hobbyForm.dataset.hobbyId = hobbyId;
-        
-        // 显示模态框
-        this.$hobbyModal.classList.add('show');
+    navigateToEdit(hobbyId) {
+        window.location.href = `hobby-edit.html?id=${hobbyId}`;
     }
 
     /**
-     * 关闭兴趣爱好模态框
-     */
-    closeHobbyModal() {
-        this.$hobbyModal.classList.remove('show');
-    }
-
-    /**
-     * 打开兴趣爱好详情模态框
+     * 跳转到详情页面
      * @param {string} hobbyId 兴趣爱好ID
      */
-    openHobbyDetailModal(hobbyId) {
-        const hobby = this.hobbies.find(h => h.id === hobbyId);
-        if (!hobby) return;
-        
-        // 保存兴趣爱好ID到模态框
-        this.$hobbyDetailModal.dataset.hobbyId = hobbyId;
-        
-        // 创建技能星级
-        const skillStars = [];
-        for (let i = 1; i <= 5; i++) {
-            skillStars.push(`<i class="skill-star ${i <= hobby.skillLevel ? 'active' : ''} fas fa-star"></i>`);
-        }
-        
-        // 渲染详情内容
-        const detailContent = document.querySelector('.hobby-detail-content');
-        detailContent.innerHTML = `
-            <div class="hobby-detail-header">
-                <img src="${hobby.image}" alt="${hobby.name}" class="hobby-detail-image">
-                <h2 class="hobby-detail-title">${hobby.name}</h2>
-                <div class="hobby-detail-meta">
-                    <span><i class="fas fa-tags"></i> ${hobby.categoryName}</span>
-                    <span><i class="fas fa-calendar-alt"></i> ${hobby.startDate}</span>
-                    <span><i class="fas fa-heartbeat"></i> ${hobby.statusName}</span>
-                </div>
-                <div class="skill-level" style="justify-content: center; margin-bottom: var(--spacing-md);">
-                    ${skillStars.join('')}
-                </div>
-            </div>
-            <div class="hobby-detail-description">
-                ${hobby.description}
-            </div>
-            <div class="hobby-detail-stats">
-                <div class="detail-stat-card">
-                    <div class="detail-stat-value">${hobby.hoursSpent}</div>
-                    <div class="detail-stat-label">投入小时</div>
-                </div>
-                <div class="detail-stat-card">
-                    <div class="detail-stat-value">${hobby.achievements}</div>
-                    <div class="detail-stat-label">成就次数</div>
-                </div>
-            </div>
-        `;
-        
-        // 显示模态框
-        this.$hobbyDetailModal.classList.add('show');
+    navigateToDetail(hobbyId) {
+        window.location.href = `hobby-detail.html?id=${hobbyId}`;
     }
 
     /**
-     * 关闭兴趣爱好详情模态框
-     */
-    closeHobbyDetailModal() {
-        this.$hobbyDetailModal.classList.remove('show');
-    }
-
-    /**
-     * 打开删除确认模态框
+     * 跳转到删除确认页面
      * @param {string} hobbyId 兴趣爱好ID
      */
-    openDeleteConfirmModal(hobbyId) {
-        this.$deleteConfirmModal.dataset.hobbyId = hobbyId;
-        this.$deleteConfirmModal.classList.add('show');
+    navigateToDelete(hobbyId) {
+        window.location.href = `hobby-delete.html?id=${hobbyId}`;
     }
 
-    /**
-     * 关闭删除确认模态框
-     */
-    closeDeleteConfirmModal() {
-        this.$deleteConfirmModal.classList.remove('show');
-    }
 
-    /**
-     * 保存兴趣爱好数据
-     */
-    saveHobby() {
-        const hobbyId = this.$hobbyForm.dataset.hobbyId;
-        const categoryNameMap = {
-            'sports': '运动健身',
-            'arts': '艺术创作',
-            'tech': '科技数码',
-            'reading': '阅读学习',
-            'other': '其他爱好'
-        };
-        const statusNameMap = {
-            'active': '活跃中',
-            'paused': '已暂停',
-            'completed': '已完成'
-        };
-        
-        // 收集表单数据
-        const hobbyData = {
-            name: this.$hobbyName.value.trim(),
-            category: this.$hobbyCategory.value,
-            categoryName: categoryNameMap[this.$hobbyCategory.value],
-            description: this.$hobbyDescription.value.trim(),
-            startDate: this.$hobbyStartDate.value,
-            status: this.$hobbyStatus.value,
-            statusName: statusNameMap[this.$hobbyStatus.value],
-            skillLevel: parseInt(this.$hobbySkillLevel.value),
-            icon: this.$hobbyIconValue.value,
-            image: this.$hobbyImagePreview.src,
-            hoursSpent: 0,
-            achievements: 0
-        };
-        
-        // 验证表单数据
-        if (!hobbyData.name) {
-            alert('请输入兴趣名称');
-            this.$hobbyName.focus();
-            return;
-        }
-        
-        if (!hobbyData.startDate) {
-            alert('请选择开始时间');
-            this.$hobbyStartDate.focus();
-            return;
-        }
-        
-        // 添加或更新兴趣爱好
-        if (hobbyId) {
-            // 更新现有兴趣爱好
-            const hobbyIndex = this.hobbies.findIndex(h => h.id === hobbyId);
-            if (hobbyIndex !== -1) {
-                // 保留现有数据中的统计信息
-                hobbyData.hoursSpent = this.hobbies[hobbyIndex].hoursSpent || 0;
-                hobbyData.achievements = this.hobbies[hobbyIndex].achievements || 0;
-                
-                // 更新兴趣爱好数据
-                this.hobbies[hobbyIndex] = { ...hobbyData, id: hobbyId };
-            }
-        } else {
-            // 添加新兴趣爱好
-            const newHobby = {
-                ...hobbyData,
-                id: Date.now().toString() // 生成唯一ID
-            };
-            this.hobbies.push(newHobby);
-        }
-        
-        // 保存数据
-        this.saveHobbies();
-        
-        // 重新加载和筛选
-        this.filterHobbies(this.currentCategory);
-        
-        // 更新统计数据
-        this.updateStats();
-        
-        // 关闭模态框
-        this.closeHobbyModal();
-        
-        // 显示成功提示
-        alert('兴趣爱好保存成功');
-    }
 
-    /**
-     * 确认删除兴趣爱好
-     */
-    confirmDeleteHobby() {
-        const hobbyId = this.$deleteConfirmModal.dataset.hobbyId;
-        
-        // 从数组中移除兴趣爱好
-        const hobbyIndex = this.hobbies.findIndex(h => h.id === hobbyId);
-        if (hobbyIndex !== -1) {
-            this.hobbies.splice(hobbyIndex, 1);
-        }
-        
-        // 保存数据
-        this.saveHobbies();
-        
-        // 重新加载和筛选
-        this.filterHobbies(this.currentCategory);
-        
-        // 更新统计数据
-        this.updateStats();
-        
-        // 关闭模态框
-        this.closeDeleteConfirmModal();
-        
-        // 显示成功提示
-        alert('兴趣爱好删除成功');
-    }
+
+
+
+
+
+
+
 }
 
 /**

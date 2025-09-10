@@ -1,0 +1,146 @@
+/* 兴趣爱好删除确认页面样式 */
+.hobby-delete-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-xxl) 0;
+}
+
+.hobby-delete-header {
+    text-align: center;
+    margin-bottom: var(--spacing-xxl);
+}
+
+.hobby-delete-header h1 {
+    font-size: var(--font-size-2xl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* 删除确认卡片 */
+.delete-confirm-card {
+    background-color: var(--background-primary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    text-align: center;
+}
+
+/* 警告图标 */
+.warning-icon {
+    font-size: 3.5rem;
+    color: var(--warning-color);
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.9;
+}
+
+/* 确认文本 */
+.confirm-title {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-md);
+    font-weight: var(--font-weight-semibold);
+}
+
+.confirm-text {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.6;
+}
+
+/* 确认信息 */
+.hobby-info {
+    background-color: var(--background-secondary);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    border-left: 4px solid var(--warning-color);
+}
+
+.hobby-name {
+    font-size: var(--font-size-lg);
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-xs);
+}
+
+.hobby-meta {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+}
+
+/* 操作按钮区域 */
+.delete-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+/* 提示信息 */
+.delete-notice {
+    font-size: var(--font-size-sm);
+    color: var(--text-tertiary);
+    margin-top: var(--spacing-lg);
+    font-style: italic;
+}
+
+/* 加载状态 */
+.loading-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border-color);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    background-color: var(--background-primary);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .hobby-delete-container {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .hobby-delete-header h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .warning-icon {
+        font-size: 2.5rem;
+    }
+    
+    .confirm-title {
+        font-size: var(--font-size-lg);
+    }
+    
+    .delete-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .delete-confirm-card {
+        padding: var(--spacing-md);
+    }
+    
+    .hobby-info {
+        padding: var(--spacing-md);
+    }
+}
